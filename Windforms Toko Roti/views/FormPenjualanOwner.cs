@@ -32,10 +32,6 @@ namespace Windforms_Toko_Roti.Views
             dgvPenjualan.DataSource = _controller.GetDataPenjualan();
         }
 
-        private string FormatRupiah(decimal nominal)
-        {
-            return string.Format(_cultureId, "Rp {0:N0}", nominal);
-        }
 
         private void TerapkanTemaTabel(DataGridView dgv)
         {
