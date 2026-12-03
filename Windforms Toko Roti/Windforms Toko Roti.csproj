@@ -99,6 +99,7 @@
     <Compile Include="Controllers\DashboardController.cs" />
     <Compile Include="Controllers\DisplayController.cs" />
     <Compile Include="Controllers\KaryawanController.cs" />
+    <Compile Include="Helper\DatabaseConnection.cs" />
     <Compile Include="Models\AuthUsers.cs" />
     <Compile Include="Models\Dashboard.cs" />
     <Compile Include="Models\DisplayRoti.cs" />
@@ -139,7 +140,6 @@
     <Compile Include="Views\Reference\dashboard owner.Designer.cs">
       <DependentUpon>dashboard owner.cs</DependentUpon>
     </Compile>
-    <Compile Include="Helper\DatabaseConnection.cs" />
     <Compile Include="Views\Reference\Display_Owner.cs">
       <SubType>Form</SubType>
     </Compile>
