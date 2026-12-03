@@ -133,6 +133,7 @@
     </Compile>
     <Compile Include="Views\FormPenjualanOwner.Designer.cs">
       <DependentUpon>FormPenjualanOwner.cs</DependentUpon>
+	</Compile>
     <Compile Include="Views\FormDisplayRestoker.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -218,6 +219,7 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Views\FormPenjualanOwner.resx">
       <DependentUpon>FormPenjualanOwner.cs</DependentUpon>
+	</EmbeddedResource>
     <EmbeddedResource Include="Views\FormUtamaOwner.resx">
       <DependentUpon>FormUtamaOwner.cs</DependentUpon>
     </EmbeddedResource>
