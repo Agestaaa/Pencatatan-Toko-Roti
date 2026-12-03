@@ -122,6 +122,17 @@
     <Compile Include="Views\FormDashboard.Designer.cs">
       <DependentUpon>FormDashboard.cs</DependentUpon>
     </Compile>
+    <Compile Include="Views\FormPenjualanKaryawan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\FormPenjualanKaryawan.Designer.cs">
+      <DependentUpon>FormPenjualanKaryawan.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\FormPenjualanOwner.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\FormPenjualanOwner.Designer.cs">
+      <DependentUpon>FormPenjualanOwner.cs</DependentUpon>
     <Compile Include="Views\FormDisplayRestoker.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -199,6 +210,14 @@
     <EmbeddedResource Include="Views\FormAkunKaryawan.resx">
       <DependentUpon>FormAkunKaryawan.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Views\FormDashboard.resx">
+      <DependentUpon>FormDashboard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\FormPenjualanKaryawan.resx">
+      <DependentUpon>FormPenjualanKaryawan.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\FormPenjualanOwner.resx">
+      <DependentUpon>FormPenjualanOwner.cs</DependentUpon>
     <EmbeddedResource Include="Views\FormUtamaOwner.resx">
       <DependentUpon>FormUtamaOwner.cs</DependentUpon>
     </EmbeddedResource>

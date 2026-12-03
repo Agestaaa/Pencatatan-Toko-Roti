@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -12,6 +12,7 @@ namespace Windforms_Toko_Roti.Views
 
             btnDashboard.Click += (s, e) => BukaHalaman(new FormDashboard(), btnDashboard);
             btnAkunPekerja.Click += (s, e) => BukaHalaman(new FormAkunKaryawan(), btnAkunPekerja);
+            btnPenjualan.Click += (s, e) => BukaHalaman(new FormPenjualanOwner(), btnPenjualan);
             btnDisplay.Click += (s, e) => BukaHalaman(new FormDisplayOwner(), btnDisplay);
             btnLogout.Click += (s, e) => this.Close();
 
@@ -29,7 +30,7 @@ namespace Windforms_Toko_Roti.Views
 
             tombolAktif.BackColor = Color.FromArgb(199, 108, 140);
 
-            // Tanamkan form anak ke dalam pnlKonten
+            // Tanamkan form anak
             pnlKonten.Controls.Clear();
             formAnak.TopLevel = false;
             formAnak.FormBorderStyle = FormBorderStyle.None;
