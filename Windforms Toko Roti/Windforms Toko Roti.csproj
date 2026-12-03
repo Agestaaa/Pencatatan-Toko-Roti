@@ -104,6 +104,18 @@
     <Compile Include="Models\Dashboard.cs" />
     <Compile Include="Models\DisplayRoti.cs" />
     <Compile Include="Models\Karyawan.cs" />
+    <Compile Include="Views\FormDisplayKasir.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\FormDisplayKasir.Designer.cs">
+      <DependentUpon>FormDisplayKasir.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\FormDisplayOwner.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\FormDisplayOwner.Designer.cs">
+      <DependentUpon>FormDisplayOwner.cs</DependentUpon>
+    </Compile>
     <Compile Include="Views\FormDashboard.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -121,6 +133,11 @@
     </Compile>
     <Compile Include="Views\FormPenjualanOwner.Designer.cs">
       <DependentUpon>FormPenjualanOwner.cs</DependentUpon>
+    <Compile Include="Views\FormDisplayRestoker.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\FormDisplayRestoker.Designer.cs">
+      <DependentUpon>FormDisplayRestoker.cs</DependentUpon>
     </Compile>
     <Compile Include="Views\FormUtamaOwner.cs">
       <SubType>Form</SubType>
@@ -184,6 +201,12 @@
     <Compile Include="Views\Reference\Stok_Owner.Designer.cs">
       <DependentUpon>Stok_Owner.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="Views\FormDisplayKasir.resx">
+      <DependentUpon>FormDisplayKasir.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\FormDisplayOwner.resx">
+      <DependentUpon>FormDisplayOwner.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Views\FormAkunKaryawan.resx">
       <DependentUpon>FormAkunKaryawan.cs</DependentUpon>
     </EmbeddedResource>
@@ -195,6 +218,8 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Views\FormPenjualanOwner.resx">
       <DependentUpon>FormPenjualanOwner.cs</DependentUpon>
+    <EmbeddedResource Include="Views\FormUtamaOwner.resx">
+      <DependentUpon>FormUtamaOwner.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Views\Login.resx">
       <DependentUpon>Login.cs</DependentUpon>
