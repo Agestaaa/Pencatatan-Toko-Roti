@@ -60,7 +60,6 @@ namespace Windforms_Toko_Roti.Models
         }
     }
 
-    // Turunan 2: Akun Pekerja (Baker, Kasir, Restocker -> is_pimpinan = false)
     public class AkunKaryawan : Users
     {
         public int IdKaryawan { get; set; }
@@ -72,11 +71,15 @@ namespace Windforms_Toko_Roti.Models
 
         public override Form BuatHalamanUtama()
         {
-            // Sementara diarahkan ke FormAkunKaryawan / sesuaikan dengan form masing-masing divisi nanti:
-            // if (NamaDivisi == "Kasir") return new FormPenjualanKasir();
-            // if (NamaDivisi == "Baker") return new FormStokBaker();
-            // if (NamaDivisi == "Restocker") return new FormDisplayRestocker();
-            return new FormAkunKaryawan();
+            if (NamaDivisi == "Kasir")
+                return new FormUtamaKasir();
+            else if (NamaDivisi == "Baker")
+                return new FormUtamaBaker();
+            else if (NamaDivisi == "Restoker")
+                return new FormUtamaRestoker();
+            else
+                MessageBox.Show($"Terjadi Kesalahan", "Divisi Tidak Valid", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return null;
         }
     }
 }

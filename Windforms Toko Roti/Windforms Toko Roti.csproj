@@ -133,12 +133,24 @@
     </Compile>
     <Compile Include="Views\FormPenjualanOwner.Designer.cs">
       <DependentUpon>FormPenjualanOwner.cs</DependentUpon>
-	</Compile>
+    </Compile>
     <Compile Include="Views\FormDisplayRestoker.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Views\FormDisplayRestoker.Designer.cs">
       <DependentUpon>FormDisplayRestoker.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\FormUtamaBaker.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\FormUtamaBaker.Designer.cs">
+      <DependentUpon>FormUtamaBaker.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\FormUtamaKasir.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\FormUtamaKasir.Designer.cs">
+      <DependentUpon>FormUtamaKasir.cs</DependentUpon>
     </Compile>
     <Compile Include="Views\FormUtamaOwner.cs">
       <SubType>Form</SubType>
@@ -151,6 +163,12 @@
     </Compile>
     <Compile Include="Views\FormAkunKaryawan.Designer.cs">
       <DependentUpon>FormAkunKaryawan.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\FormUtamaRestoker.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\FormUtamaRestoker.Designer.cs">
+      <DependentUpon>FormUtamaRestoker.cs</DependentUpon>
     </Compile>
     <Compile Include="Views\Login.cs">
       <SubType>Form</SubType>
@@ -219,9 +237,18 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Views\FormPenjualanOwner.resx">
       <DependentUpon>FormPenjualanOwner.cs</DependentUpon>
-	</EmbeddedResource>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\FormUtamaBaker.resx">
+      <DependentUpon>FormUtamaBaker.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\FormUtamaKasir.resx">
+      <DependentUpon>FormUtamaKasir.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Views\FormUtamaOwner.resx">
       <DependentUpon>FormUtamaOwner.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Views\FormUtamaRestoker.resx">
+      <DependentUpon>FormUtamaRestoker.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Views\Login.resx">
       <DependentUpon>Login.cs</DependentUpon>

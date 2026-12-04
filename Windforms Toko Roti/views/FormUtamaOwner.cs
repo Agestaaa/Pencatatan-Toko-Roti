@@ -23,14 +23,13 @@ namespace Windforms_Toko_Roti.Views
         {
             btnDashboard.BackColor = Color.Transparent;
             btnAkunPekerja.BackColor = Color.Transparent;
-            btnPengeluaran.BackColor = Color.Transparent;
             btnPenjualan.BackColor = Color.Transparent;
             btnStokBahan.BackColor = Color.Transparent;
             btnDisplay.BackColor = Color.Transparent;
 
             tombolAktif.BackColor = Color.FromArgb(199, 108, 140);
 
-            // Tanamkan form anak
+            // form anak
             pnlKonten.Controls.Clear();
             formAnak.TopLevel = false;
             formAnak.FormBorderStyle = FormBorderStyle.None;

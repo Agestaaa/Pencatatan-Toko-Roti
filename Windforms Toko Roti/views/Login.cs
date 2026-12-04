@@ -35,8 +35,6 @@ namespace Windforms_Toko_Roti.Views
 
             if (hasil.Sukses && hasil.Pengguna != null)
             {
-                MessageBox.Show(hasil.Pesan, "Login Berhasil", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
                 // Polymorphism: memanggil BuatHalamanUtama() sesuai jenis akun (Owner atau Pekerja)
                 Form halamanTujuan = hasil.Pengguna.BuatHalamanUtama();
                 halamanTujuan.FormClosed += (s, args) =>
