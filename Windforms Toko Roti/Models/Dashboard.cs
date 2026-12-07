@@ -15,7 +15,5 @@ namespace Windforms_Toko_Roti.Models
         public int PekerjaHadirHariIni { get; set; }
         public int TotalStokRoti { get; set; }
         public int BahanMenipis { get; set; }
-
-        public decimal LabaBersih => TotalPendapatan - TotalPengeluaran;
     }
 }

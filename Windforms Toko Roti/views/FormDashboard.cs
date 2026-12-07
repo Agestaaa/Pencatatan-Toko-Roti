@@ -28,16 +28,18 @@ namespace Windforms_Toko_Roti.Views
                 var ringkasan = _controller.GetSummary();
 
                 lblPendapatan.Text = FormatRupiah(ringkasan.TotalPendapatan);
-                //lblSubPendapatan.Text = $"{ringkasan.TotalTransaksiPenjualan} transaksi";
 
                 lblPengeluaran.Text = FormatRupiah(ringkasan.TotalPengeluaran);
-                //lblSubLaba.Text = $"Laba: {FormatRupiah(ringkasan.LabaBersih)}";
 
                 lblPekerja.Text = $"{ringkasan.TotalPekerja}";
-                //lblSubHadir.Text = $"Hadir: {ringkasan.PekerjaHadirHariIni} orang";
 
                 lblStokRoti.Text = $"{ringkasan.TotalStokRoti}";
-                //lblSubBahan.Text = $"Bahan menipis: {ringkasan.BahanMenipis} item";
+
+                lblTransaksi.Text = $"{ringkasan.TotalTransaksiPenjualan}";
+
+                lblTotalHadir.Text = $"{ringkasan.PekerjaHadirHariIni}";
+
+                lblBahanMenipis.Text = $"{ringkasan.BahanMenipis}";
             }
             catch (Exception ex)
             {
@@ -133,6 +135,16 @@ namespace Windforms_Toko_Roti.Views
         }
 
         private void pictureBox1_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label2_Click_1(object sender, EventArgs e)
         {
 
         }

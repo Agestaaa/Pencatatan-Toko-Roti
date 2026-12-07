@@ -49,7 +49,6 @@ namespace Windforms_Toko_Roti.Controllers
             return summary;
         }
 
-        // 2. Data Tab Penjualan
         public DataTable GetDataPenjualan()
         {
             string sql = @"
@@ -68,7 +67,6 @@ namespace Windforms_Toko_Roti.Controllers
             return ExecuteTable(sql);
         }
 
-        // 3. Data Tab Pengeluaran
         public DataTable GetDataPengeluaran()
         {
             string sql = @"
@@ -90,7 +88,6 @@ namespace Windforms_Toko_Roti.Controllers
             return ExecuteTable(sql);
         }
 
-        // 4. Data Tab Stok Bahan Baku
         public DataTable GetDataStokBahan()
         {
             string sql = @"
@@ -107,7 +104,6 @@ namespace Windforms_Toko_Roti.Controllers
             return ExecuteTable(sql);
         }
 
-        // 5. Data Tab Display Roti
         public DataTable GetDataDisplayRoti()
         {
             string sql = @"
@@ -123,7 +119,6 @@ namespace Windforms_Toko_Roti.Controllers
             return ExecuteTable(sql);
         }
 
-        // 6. Data Tab Riwayat Produksi
         public DataTable GetDataProduksi()
         {
             string sql = @"
@@ -139,7 +134,6 @@ namespace Windforms_Toko_Roti.Controllers
             return ExecuteTable(sql);
         }
 
-        // 7. Data Tab Kehadiran Pekerja
         public DataTable GetDataKehadiran()
         {
             string sql = @"
@@ -158,7 +152,6 @@ namespace Windforms_Toko_Roti.Controllers
             return ExecuteTable(sql);
         }
 
-        // Helper internal agar kode tidak berulang
         private DataTable ExecuteTable(string sql)
         {
             var dt = new DataTable();
