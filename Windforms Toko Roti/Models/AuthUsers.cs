@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using Windforms_Toko_Roti.Views;
 
@@ -41,11 +37,9 @@ namespace Windforms_Toko_Roti.Models
         public string NamaLengkap { get; set; }
         public string NamaDivisi { get; set; }
 
-        // Polymorphism: setiap role menentukan form tujuan masing-masing
         public abstract Form BuatHalamanUtama();
     }
 
-    // Turunan 1: Akun Owner (is_pimpinan = true)
     public class AkunOwner : Users
     {
         public AkunOwner()
