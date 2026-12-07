@@ -13,6 +13,7 @@ namespace Windforms_Toko_Roti.Views
             btnDashboard.Click += (s, e) => BukaHalaman(new FormDashboard(), btnDashboard);
             btnAkunPekerja.Click += (s, e) => BukaHalaman(new FormAkunKaryawan(), btnAkunPekerja);
             btnPenjualan.Click += (s, e) => BukaHalaman(new FormPenjualanOwner(), btnPenjualan);
+            btnStokBahan.Click += (s, e) => BukaHalaman(new StokOwner(), btnStokBahan);
             btnDisplay.Click += (s, e) => BukaHalaman(new FormDisplayOwner(), btnDisplay);
             btnLogout.Click += (s, e) => this.Close();
 
