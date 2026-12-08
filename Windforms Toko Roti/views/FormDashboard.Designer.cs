@@ -36,9 +36,6 @@
             this.panel1 = new System.Windows.Forms.Panel();
             this.lblTransaksi = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.lblTotalHadir = new System.Windows.Forms.Label();
-            this.label6 = new System.Windows.Forms.Label();
             this.panel3 = new System.Windows.Forms.Panel();
             this.lblBahanMenipis = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
@@ -51,7 +48,6 @@
             this.pnlCardPekerja.SuspendLayout();
             this.pnlCardStok.SuspendLayout();
             this.panel1.SuspendLayout();
-            this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
@@ -155,7 +151,7 @@
             this.pnlCardPekerja.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.pnlCardPekerja.Controls.Add(this.lblPekerja);
             this.pnlCardPekerja.Controls.Add(this.lblTitlePekerja);
-            this.pnlCardPekerja.Location = new System.Drawing.Point(32, 535);
+            this.pnlCardPekerja.Location = new System.Drawing.Point(32, 413);
             this.pnlCardPekerja.Name = "pnlCardPekerja";
             this.pnlCardPekerja.Size = new System.Drawing.Size(210, 104);
             this.pnlCardPekerja.TabIndex = 2;
@@ -251,39 +247,6 @@
             this.label3.TabIndex = 2;
             this.label3.Text = "Transaksi";
             // 
-            // panel2
-            // 
-            this.panel2.BackColor = System.Drawing.Color.White;
-            this.panel2.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.panel2.Controls.Add(this.lblTotalHadir);
-            this.panel2.Controls.Add(this.label6);
-            this.panel2.Location = new System.Drawing.Point(32, 413);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(210, 104);
-            this.panel2.TabIndex = 9;
-            // 
-            // lblTotalHadir
-            // 
-            this.lblTotalHadir.AutoSize = true;
-            this.lblTotalHadir.Font = new System.Drawing.Font("Segoe UI", 13.5F, System.Drawing.FontStyle.Bold);
-            this.lblTotalHadir.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(204)))), ((int)(((byte)(125)))), ((int)(((byte)(62)))));
-            this.lblTotalHadir.Location = new System.Drawing.Point(14, 42);
-            this.lblTotalHadir.Name = "lblTotalHadir";
-            this.lblTotalHadir.Size = new System.Drawing.Size(33, 31);
-            this.lblTotalHadir.TabIndex = 1;
-            this.lblTotalHadir.Text = " 0";
-            // 
-            // label6
-            // 
-            this.label6.AutoSize = true;
-            this.label6.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold);
-            this.label6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(130)))), ((int)(((byte)(115)))), ((int)(((byte)(122)))));
-            this.label6.Location = new System.Drawing.Point(16, 22);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(138, 20);
-            this.label6.TabIndex = 2;
-            this.label6.Text = "Total Hadir Hari Ini";
-            // 
             // panel3
             // 
             this.panel3.BackColor = System.Drawing.Color.White;
@@ -372,7 +335,6 @@
             this.Controls.Add(this.panel3);
             this.Controls.Add(this.pictureBox1);
             this.Controls.Add(this.pnlCardStok);
-            this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.pnlCardPekerja);
             this.Controls.Add(this.pnlCardPengeluaran);
@@ -392,8 +354,6 @@
             this.pnlCardStok.PerformLayout();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
-            this.panel2.ResumeLayout(false);
-            this.panel2.PerformLayout();
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
@@ -425,9 +385,6 @@
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Label lblTransaksi;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.Label lblTotalHadir;
-        private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Panel panel3;
         private System.Windows.Forms.Label lblBahanMenipis;
         private System.Windows.Forms.Label label9;

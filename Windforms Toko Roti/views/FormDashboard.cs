@@ -37,8 +37,6 @@ namespace Windforms_Toko_Roti.Views
 
                 lblTransaksi.Text = $"{ringkasan.TotalTransaksiPenjualan}";
 
-                lblTotalHadir.Text = $"{ringkasan.PekerjaHadirHariIni}";
-
                 lblBahanMenipis.Text = $"{ringkasan.BahanMenipis}";
             }
             catch (Exception ex)
