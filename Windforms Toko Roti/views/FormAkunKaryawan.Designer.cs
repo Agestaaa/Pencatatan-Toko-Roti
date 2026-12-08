@@ -55,9 +55,8 @@
             this.pnlTop.Controls.Add(this.lblJudul);
             this.pnlTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlTop.Location = new System.Drawing.Point(0, 0);
-            this.pnlTop.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.pnlTop.Name = "pnlTop";
-            this.pnlTop.Size = new System.Drawing.Size(690, 46);
+            this.pnlTop.Size = new System.Drawing.Size(920, 56);
             this.pnlTop.TabIndex = 0;
             // 
             // lblJudul
@@ -65,16 +64,16 @@
             this.lblJudul.AutoSize = true;
             this.lblJudul.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblJudul.ForeColor = System.Drawing.Color.Black;
-            this.lblJudul.Location = new System.Drawing.Point(15, 11);
-            this.lblJudul.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblJudul.Location = new System.Drawing.Point(20, 14);
             this.lblJudul.Name = "lblJudul";
-            this.lblJudul.Size = new System.Drawing.Size(189, 25);
+            this.lblJudul.Size = new System.Drawing.Size(242, 32);
             this.lblJudul.TabIndex = 0;
             this.lblJudul.Text = "Kelola Akun Pekerja";
             // 
             // pnlInput
             // 
             this.pnlInput.BackColor = System.Drawing.Color.White;
+            this.pnlInput.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlInput.Controls.Add(this.btnReset);
             this.pnlInput.Controls.Add(this.btnHapus);
             this.pnlInput.Controls.Add(this.btnUbah);
@@ -95,10 +94,9 @@
             this.pnlInput.Controls.Add(this.lblNik);
             this.pnlInput.Controls.Add(this.txtNama);
             this.pnlInput.Controls.Add(this.lblNama);
-            this.pnlInput.Location = new System.Drawing.Point(15, 58);
-            this.pnlInput.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.pnlInput.Location = new System.Drawing.Point(20, 72);
             this.pnlInput.Name = "pnlInput";
-            this.pnlInput.Size = new System.Drawing.Size(660, 199);
+            this.pnlInput.Size = new System.Drawing.Size(880, 245);
             this.pnlInput.TabIndex = 1;
             // 
             // btnReset
@@ -109,10 +107,9 @@
             this.btnReset.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnReset.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnReset.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(70)))), ((int)(((byte)(75)))));
-            this.btnReset.Location = new System.Drawing.Point(560, 159);
-            this.btnReset.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnReset.Location = new System.Drawing.Point(16, 199);
             this.btnReset.Name = "btnReset";
-            this.btnReset.Size = new System.Drawing.Size(86, 28);
+            this.btnReset.Size = new System.Drawing.Size(115, 34);
             this.btnReset.TabIndex = 19;
             this.btnReset.Text = "Reset";
             this.btnReset.UseVisualStyleBackColor = false;
@@ -125,10 +122,9 @@
             this.btnHapus.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnHapus.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnHapus.ForeColor = System.Drawing.Color.White;
-            this.btnHapus.Location = new System.Drawing.Point(200, 159);
-            this.btnHapus.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnHapus.Location = new System.Drawing.Point(747, 199);
             this.btnHapus.Name = "btnHapus";
-            this.btnHapus.Size = new System.Drawing.Size(86, 28);
+            this.btnHapus.Size = new System.Drawing.Size(115, 34);
             this.btnHapus.TabIndex = 18;
             this.btnHapus.Text = "Hapus";
             this.btnHapus.UseVisualStyleBackColor = false;
@@ -141,10 +137,9 @@
             this.btnUbah.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnUbah.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnUbah.ForeColor = System.Drawing.Color.White;
-            this.btnUbah.Location = new System.Drawing.Point(106, 159);
-            this.btnUbah.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnUbah.Location = new System.Drawing.Point(622, 199);
             this.btnUbah.Name = "btnUbah";
-            this.btnUbah.Size = new System.Drawing.Size(86, 28);
+            this.btnUbah.Size = new System.Drawing.Size(115, 34);
             this.btnUbah.TabIndex = 17;
             this.btnUbah.Text = "Ubah";
             this.btnUbah.UseVisualStyleBackColor = false;
@@ -157,10 +152,9 @@
             this.btnTambah.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnTambah.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnTambah.ForeColor = System.Drawing.Color.White;
-            this.btnTambah.Location = new System.Drawing.Point(12, 159);
-            this.btnTambah.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnTambah.Location = new System.Drawing.Point(497, 199);
             this.btnTambah.Name = "btnTambah";
-            this.btnTambah.Size = new System.Drawing.Size(86, 28);
+            this.btnTambah.Size = new System.Drawing.Size(115, 34);
             this.btnTambah.TabIndex = 16;
             this.btnTambah.Text = "Tambah";
             this.btnTambah.UseVisualStyleBackColor = false;
@@ -168,10 +162,9 @@
             // txtPassword
             // 
             this.txtPassword.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtPassword.Location = new System.Drawing.Point(230, 127);
-            this.txtPassword.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtPassword.Location = new System.Drawing.Point(448, 156);
             this.txtPassword.Name = "txtPassword";
-            this.txtPassword.Size = new System.Drawing.Size(204, 24);
+            this.txtPassword.Size = new System.Drawing.Size(270, 29);
             this.txtPassword.TabIndex = 15;
             // 
             // lblPassword
@@ -179,20 +172,18 @@
             this.lblPassword.AutoSize = true;
             this.lblPassword.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblPassword.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(185)))), ((int)(((byte)(88)))), ((int)(((byte)(122)))));
-            this.lblPassword.Location = new System.Drawing.Point(230, 109);
-            this.lblPassword.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblPassword.Location = new System.Drawing.Point(455, 134);
             this.lblPassword.Name = "lblPassword";
-            this.lblPassword.Size = new System.Drawing.Size(90, 15);
+            this.lblPassword.Size = new System.Drawing.Size(115, 20);
             this.lblPassword.TabIndex = 14;
             this.lblPassword.Text = "Password Login";
             // 
             // txtUsername
             // 
             this.txtUsername.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtUsername.Location = new System.Drawing.Point(12, 127);
-            this.txtUsername.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtUsername.Location = new System.Drawing.Point(149, 157);
             this.txtUsername.Name = "txtUsername";
-            this.txtUsername.Size = new System.Drawing.Size(204, 24);
+            this.txtUsername.Size = new System.Drawing.Size(280, 29);
             this.txtUsername.TabIndex = 13;
             // 
             // lblUsername
@@ -200,20 +191,19 @@
             this.lblUsername.AutoSize = true;
             this.lblUsername.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblUsername.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(185)))), ((int)(((byte)(88)))), ((int)(((byte)(122)))));
-            this.lblUsername.Location = new System.Drawing.Point(12, 109);
-            this.lblUsername.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblUsername.Location = new System.Drawing.Point(155, 134);
             this.lblUsername.Name = "lblUsername";
-            this.lblUsername.Size = new System.Drawing.Size(93, 15);
+            this.lblUsername.Size = new System.Drawing.Size(120, 20);
             this.lblUsername.TabIndex = 12;
             this.lblUsername.Text = "Username Login";
+            this.lblUsername.Click += new System.EventHandler(this.lblUsername_Click);
             // 
             // txtAlamat
             // 
             this.txtAlamat.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtAlamat.Location = new System.Drawing.Point(387, 78);
-            this.txtAlamat.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtAlamat.Location = new System.Drawing.Point(576, 96);
             this.txtAlamat.Name = "txtAlamat";
-            this.txtAlamat.Size = new System.Drawing.Size(260, 24);
+            this.txtAlamat.Size = new System.Drawing.Size(286, 29);
             this.txtAlamat.TabIndex = 11;
             // 
             // lblAlamat
@@ -221,20 +211,18 @@
             this.lblAlamat.AutoSize = true;
             this.lblAlamat.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblAlamat.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(70)))), ((int)(((byte)(75)))));
-            this.lblAlamat.Location = new System.Drawing.Point(387, 60);
-            this.lblAlamat.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblAlamat.Location = new System.Drawing.Point(576, 74);
             this.lblAlamat.Name = "lblAlamat";
-            this.lblAlamat.Size = new System.Drawing.Size(45, 15);
+            this.lblAlamat.Size = new System.Drawing.Size(57, 20);
             this.lblAlamat.TabIndex = 10;
             this.lblAlamat.Text = "Alamat";
             // 
             // txtEmail
             // 
             this.txtEmail.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtEmail.Location = new System.Drawing.Point(177, 78);
-            this.txtEmail.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtEmail.Location = new System.Drawing.Point(306, 96);
             this.txtEmail.Name = "txtEmail";
-            this.txtEmail.Size = new System.Drawing.Size(196, 24);
+            this.txtEmail.Size = new System.Drawing.Size(250, 29);
             this.txtEmail.TabIndex = 9;
             // 
             // lblEmail
@@ -242,21 +230,19 @@
             this.lblEmail.AutoSize = true;
             this.lblEmail.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblEmail.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(70)))), ((int)(((byte)(75)))));
-            this.lblEmail.Location = new System.Drawing.Point(177, 60);
-            this.lblEmail.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblEmail.Location = new System.Drawing.Point(306, 74);
             this.lblEmail.Name = "lblEmail";
-            this.lblEmail.Size = new System.Drawing.Size(36, 15);
+            this.lblEmail.Size = new System.Drawing.Size(46, 20);
             this.lblEmail.TabIndex = 8;
             this.lblEmail.Text = "Email";
             // 
             // txtNoHp
             // 
             this.txtNoHp.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtNoHp.Location = new System.Drawing.Point(12, 78);
-            this.txtNoHp.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtNoHp.Location = new System.Drawing.Point(16, 96);
             this.txtNoHp.MaxLength = 15;
             this.txtNoHp.Name = "txtNoHp";
-            this.txtNoHp.Size = new System.Drawing.Size(151, 24);
+            this.txtNoHp.Size = new System.Drawing.Size(270, 29);
             this.txtNoHp.TabIndex = 7;
             // 
             // lblNoHp
@@ -264,10 +250,9 @@
             this.lblNoHp.AutoSize = true;
             this.lblNoHp.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblNoHp.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(70)))), ((int)(((byte)(75)))));
-            this.lblNoHp.Location = new System.Drawing.Point(12, 60);
-            this.lblNoHp.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblNoHp.Location = new System.Drawing.Point(16, 74);
             this.lblNoHp.Name = "lblNoHp";
-            this.lblNoHp.Size = new System.Drawing.Size(45, 15);
+            this.lblNoHp.Size = new System.Drawing.Size(58, 20);
             this.lblNoHp.TabIndex = 6;
             this.lblNoHp.Text = "No. HP";
             // 
@@ -276,10 +261,9 @@
             this.cmbDivisi.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbDivisi.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cmbDivisi.FormattingEnabled = true;
-            this.cmbDivisi.Location = new System.Drawing.Point(432, 29);
-            this.cmbDivisi.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.cmbDivisi.Location = new System.Drawing.Point(576, 36);
             this.cmbDivisi.Name = "cmbDivisi";
-            this.cmbDivisi.Size = new System.Drawing.Size(216, 25);
+            this.cmbDivisi.Size = new System.Drawing.Size(286, 29);
             this.cmbDivisi.TabIndex = 5;
             // 
             // lblDivisi
@@ -287,21 +271,19 @@
             this.lblDivisi.AutoSize = true;
             this.lblDivisi.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblDivisi.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(70)))), ((int)(((byte)(75)))));
-            this.lblDivisi.Location = new System.Drawing.Point(432, 11);
-            this.lblDivisi.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblDivisi.Location = new System.Drawing.Point(576, 14);
             this.lblDivisi.Name = "lblDivisi";
-            this.lblDivisi.Size = new System.Drawing.Size(36, 15);
+            this.lblDivisi.Size = new System.Drawing.Size(46, 20);
             this.lblDivisi.TabIndex = 4;
             this.lblDivisi.Text = "Divisi";
             // 
             // txtNik
             // 
             this.txtNik.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtNik.Location = new System.Drawing.Point(230, 29);
-            this.txtNik.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtNik.Location = new System.Drawing.Point(306, 36);
             this.txtNik.MaxLength = 18;
             this.txtNik.Name = "txtNik";
-            this.txtNik.Size = new System.Drawing.Size(188, 24);
+            this.txtNik.Size = new System.Drawing.Size(250, 29);
             this.txtNik.TabIndex = 3;
             // 
             // lblNik
@@ -309,20 +291,18 @@
             this.lblNik.AutoSize = true;
             this.lblNik.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblNik.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(70)))), ((int)(((byte)(75)))));
-            this.lblNik.Location = new System.Drawing.Point(230, 11);
-            this.lblNik.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblNik.Location = new System.Drawing.Point(306, 14);
             this.lblNik.Name = "lblNik";
-            this.lblNik.Size = new System.Drawing.Size(27, 15);
+            this.lblNik.Size = new System.Drawing.Size(34, 20);
             this.lblNik.TabIndex = 2;
             this.lblNik.Text = "NIK";
             // 
             // txtNama
             // 
             this.txtNama.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtNama.Location = new System.Drawing.Point(12, 29);
-            this.txtNama.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtNama.Location = new System.Drawing.Point(16, 36);
             this.txtNama.Name = "txtNama";
-            this.txtNama.Size = new System.Drawing.Size(204, 24);
+            this.txtNama.Size = new System.Drawing.Size(270, 29);
             this.txtNama.TabIndex = 1;
             // 
             // lblNama
@@ -330,10 +310,9 @@
             this.lblNama.AutoSize = true;
             this.lblNama.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblNama.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(70)))), ((int)(((byte)(75)))));
-            this.lblNama.Location = new System.Drawing.Point(12, 11);
-            this.lblNama.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblNama.Location = new System.Drawing.Point(16, 14);
             this.lblNama.Name = "lblNama";
-            this.lblNama.Size = new System.Drawing.Size(87, 15);
+            this.lblNama.Size = new System.Drawing.Size(112, 20);
             this.lblNama.TabIndex = 0;
             this.lblNama.Text = "Nama Lengkap";
             // 
@@ -368,28 +347,26 @@
             this.dgvKaryawan.DefaultCellStyle = dataGridViewCellStyle3;
             this.dgvKaryawan.EnableHeadersVisualStyles = false;
             this.dgvKaryawan.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(234)))), ((int)(((byte)(238)))));
-            this.dgvKaryawan.Location = new System.Drawing.Point(15, 270);
-            this.dgvKaryawan.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dgvKaryawan.Location = new System.Drawing.Point(20, 332);
             this.dgvKaryawan.Name = "dgvKaryawan";
             this.dgvKaryawan.ReadOnly = true;
             this.dgvKaryawan.RowHeadersVisible = false;
             this.dgvKaryawan.RowHeadersWidth = 51;
             this.dgvKaryawan.RowTemplate.Height = 28;
             this.dgvKaryawan.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvKaryawan.Size = new System.Drawing.Size(660, 218);
+            this.dgvKaryawan.Size = new System.Drawing.Size(880, 268);
             this.dgvKaryawan.TabIndex = 2;
             // 
             // FormAkunKaryawan
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(250)))), ((int)(((byte)(247)))), ((int)(((byte)(248)))));
-            this.ClientSize = new System.Drawing.Size(690, 504);
+            this.ClientSize = new System.Drawing.Size(920, 620);
             this.Controls.Add(this.dgvKaryawan);
             this.Controls.Add(this.pnlInput);
             this.Controls.Add(this.pnlTop);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.MaximizeBox = false;
             this.Name = "FormAkunKaryawan";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;

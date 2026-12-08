@@ -4,17 +4,16 @@ using Windforms_Toko_Roti.Controllers;
 
 namespace Windforms_Toko_Roti.Views
 {
-    public partial class Login : Form
+    public partial class Masuk : Form
     {
         private readonly AuthController _authController;
 
-        public Login()
+        public Masuk()
         {
             InitializeComponent();
             _authController = new AuthController();
 
             btnLogin.Click += btnLogin_Click;
-            btnClose.Click += btnClose_Click;
             chkShowPassword.CheckedChanged += chkShowPassword_CheckedChanged;
         }
 
@@ -35,9 +34,6 @@ namespace Windforms_Toko_Roti.Views
 
             if (hasil.Sukses && hasil.Pengguna != null)
             {
-                MessageBox.Show(hasil.Pesan, "Login Berhasil", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                // Polymorphism: memanggil BuatHalamanUtama() sesuai jenis akun (Owner atau Pekerja)
                 Form halamanTujuan = hasil.Pengguna.BuatHalamanUtama();
                 halamanTujuan.FormClosed += (s, args) =>
                 {
@@ -55,11 +51,6 @@ namespace Windforms_Toko_Roti.Views
                 txtPassword.Clear();
                 txtPassword.Focus();
             }
-        }
-
-        private void btnClose_Click(object sender, EventArgs e)
-        {
-            Application.Exit();
         }
     }
 }

@@ -166,5 +166,20 @@ namespace Windforms_Toko_Roti.Views
             txtPassword.Text = terpilih.PasswordUsers;
             cmbDivisi.SelectedValue = terpilih.IdDivisi;
         }
+
+        private void lblAlamat_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnHapus_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblUsername_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

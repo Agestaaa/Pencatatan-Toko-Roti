@@ -16,12 +16,6 @@ namespace Windforms_Toko_Roti.Views
         {
             InitializeComponent();
 
-            TerapkanTemaTabel(dgvPenjualan);
-            TerapkanTemaTabel(dgvPengeluaran);
-            TerapkanTemaTabel(dgvStokBahan);
-            TerapkanTemaTabel(dgvDisplay);
-            TerapkanTemaTabel(dgvProduksi);
-            TerapkanTemaTabel(dgvKehadiran);
 
             this.Load += (s, e) => MuatSemuaData();
             btnRefresh.Click += (s, e) => MuatSemuaData();
@@ -34,29 +28,18 @@ namespace Windforms_Toko_Roti.Views
                 var ringkasan = _controller.GetSummary();
 
                 lblPendapatan.Text = FormatRupiah(ringkasan.TotalPendapatan);
-                lblSubPendapatan.Text = $"{ringkasan.TotalTransaksiPenjualan} transaksi";
 
                 lblPengeluaran.Text = FormatRupiah(ringkasan.TotalPengeluaran);
-                lblSubLaba.Text = $"Laba: {FormatRupiah(ringkasan.LabaBersih)}";
 
                 lblPekerja.Text = $"{ringkasan.TotalPekerja}";
-                lblSubHadir.Text = $"Hadir: {ringkasan.PekerjaHadirHariIni} orang";
 
                 lblStokRoti.Text = $"{ringkasan.TotalStokRoti}";
-                lblSubBahan.Text = $"Bahan menipis: {ringkasan.BahanMenipis} item";
 
-                // 2. Muat 6 Tabel Data Operasional
-                dgvPenjualan.DataSource = _controller.GetDataPenjualan();
-                dgvPengeluaran.DataSource = _controller.GetDataPengeluaran();
-                dgvStokBahan.DataSource = _controller.GetDataStokBahan();
-                dgvDisplay.DataSource = _controller.GetDataDisplayRoti();
-                dgvProduksi.DataSource = _controller.GetDataProduksi();
-                dgvKehadiran.DataSource = _controller.GetDataKehadiran();
+                lblTransaksi.Text = $"{ringkasan.TotalTransaksiPenjualan}";
 
-                // 3. Format kolom mata uang agar rapi
-                FormatKolomRupiah(dgvPenjualan, "Harga Satuan", "Subtotal");
-                FormatKolomRupiah(dgvPengeluaran, "Harga Satuan", "Total");
-                FormatKolomRupiah(dgvDisplay, "Harga Jual");
+                lblTotalHadir.Text = $"{ringkasan.PekerjaHadirHariIni}";
+
+                lblBahanMenipis.Text = $"{ringkasan.BahanMenipis}";
             }
             catch (Exception ex)
             {
@@ -122,6 +105,46 @@ namespace Windforms_Toko_Roti.Views
         }
 
         private void lblTitle_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblTitleStok_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void label9_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void pictureBox1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void pictureBox1_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label2_Click_1(object sender, EventArgs e)
         {
 
         }

@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using Windforms_Toko_Roti.Views;
 
@@ -41,11 +37,9 @@ namespace Windforms_Toko_Roti.Models
         public string NamaLengkap { get; set; }
         public string NamaDivisi { get; set; }
 
-        // Polymorphism: setiap role menentukan form tujuan masing-masing
         public abstract Form BuatHalamanUtama();
     }
 
-    // Turunan 1: Akun Owner (is_pimpinan = true)
     public class AkunOwner : Users
     {
         public AkunOwner()
@@ -60,7 +54,6 @@ namespace Windforms_Toko_Roti.Models
         }
     }
 
-    // Turunan 2: Akun Pekerja (Baker, Kasir, Restocker -> is_pimpinan = false)
     public class AkunKaryawan : Users
     {
         public int IdKaryawan { get; set; }
@@ -72,11 +65,15 @@ namespace Windforms_Toko_Roti.Models
 
         public override Form BuatHalamanUtama()
         {
-            // Sementara diarahkan ke FormAkunKaryawan / sesuaikan dengan form masing-masing divisi nanti:
-            // if (NamaDivisi == "Kasir") return new FormPenjualanKasir();
-            // if (NamaDivisi == "Baker") return new FormStokBaker();
-            // if (NamaDivisi == "Restocker") return new FormDisplayRestocker();
-            return new FormAkunKaryawan();
+            if (NamaDivisi == "Kasir")
+                return new FormUtamaKasir();
+            else if (NamaDivisi == "Baker")
+                return new FormUtamaBaker();
+            else if (NamaDivisi == "Restoker")
+                return new FormUtamaRestoker();
+            else
+                MessageBox.Show($"Terjadi Kesalahan", "Divisi Tidak Valid", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return null;
         }
     }
 }

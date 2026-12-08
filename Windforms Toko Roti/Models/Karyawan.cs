@@ -49,7 +49,6 @@ namespace Windforms_Toko_Roti.Models
         public string Email { get; set; }
         public string NoHp { get; set; }
 
-
         public int IdDivisi { get; set; }
         public string NamaDivisi { get; set; }
 
