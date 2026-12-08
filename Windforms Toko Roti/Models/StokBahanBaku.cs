@@ -17,12 +17,19 @@ namespace Windforms_Toko_Roti.Models
         {
             get
             {
-                string angka = (BeratSatuan > 0 ? BeratSatuan : 1).ToString("0.##", new CultureInfo("id-ID"));
+                decimal berat = BeratSatuan > 0 ? BeratSatuan : 1;
+                string angka = berat.ToString("0.##", new CultureInfo("id-ID"));
                 return $"Per {angka} {NamaSatuan}";
             }
         }
 
         public string StatusStok => Kuantitas <= 10 ? "Menipis" : "Aman";
+    }
+
+    public class SatuanBahan
+    {
+        public int IdSatuan { get; set; }
+        public string NamaSatuan { get; set; }
     }
 
     public class MenuRoti

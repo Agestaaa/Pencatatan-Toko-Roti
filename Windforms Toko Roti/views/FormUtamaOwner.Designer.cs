@@ -29,12 +29,14 @@
             this.lblBrandTitle = new System.Windows.Forms.Label();
             this.lblLogoIcon = new System.Windows.Forms.Label();
             this.pnlKonten = new System.Windows.Forms.Panel();
+            this.btnPengeluaran = new System.Windows.Forms.Button();
             this.pnlSidebar.SuspendLayout();
             this.SuspendLayout();
             // 
             // pnlSidebar
             // 
             this.pnlSidebar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(225)))), ((int)(((byte)(145)))), ((int)(((byte)(171)))));
+            this.pnlSidebar.Controls.Add(this.btnPengeluaran);
             this.pnlSidebar.Controls.Add(this.btnLogout);
             this.pnlSidebar.Controls.Add(this.btnDisplay);
             this.pnlSidebar.Controls.Add(this.btnStokBahan);
@@ -218,6 +220,25 @@
             this.pnlKonten.Size = new System.Drawing.Size(931, 720);
             this.pnlKonten.TabIndex = 0;
             // 
+            // btnPengeluaran
+            // 
+            this.btnPengeluaran.BackColor = System.Drawing.Color.Transparent;
+            this.btnPengeluaran.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnPengeluaran.FlatAppearance.BorderSize = 0;
+            this.btnPengeluaran.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(212)))), ((int)(((byte)(126)))), ((int)(((byte)(155)))));
+            this.btnPengeluaran.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnPengeluaran.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
+            this.btnPengeluaran.ForeColor = System.Drawing.Color.White;
+            this.btnPengeluaran.Location = new System.Drawing.Point(13, 400);
+            this.btnPengeluaran.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnPengeluaran.Name = "btnPengeluaran";
+            this.btnPengeluaran.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
+            this.btnPengeluaran.Size = new System.Drawing.Size(203, 44);
+            this.btnPengeluaran.TabIndex = 10;
+            this.btnPengeluaran.Text = "Pengeluaran";
+            this.btnPengeluaran.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnPengeluaran.UseVisualStyleBackColor = false;
+            // 
             // FormUtamaOwner
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -252,5 +273,6 @@
         private System.Windows.Forms.Button btnLogout;
 
         private System.Windows.Forms.Panel pnlKonten;
+        private System.Windows.Forms.Button btnPengeluaran;
     }
 }

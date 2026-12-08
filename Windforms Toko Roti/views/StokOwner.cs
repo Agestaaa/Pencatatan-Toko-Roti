@@ -19,31 +19,28 @@ namespace Windforms_Toko_Roti.Views
         {
             InitializeComponent();
 
-            this.Load += StokOwner_Load;
-            btnRefresh.Click += (s, e) => MuatSemuaData();
+            this.Load += (s, e) => MuatData();
+            btnRefresh.Click += (s, e) => MuatData();
             txtCariBahan.TextChanged += (s, e) => TampilkanTabelStok();
-            btnAcc.Click += btnAcc_Click;
-            btnTolak.Click += btnTolak_Click;
+            btnTambahBahan.Click += btnTambahBahan_Click;
             dgvStokBahan.CellFormatting += dgvStokBahan_CellFormatting;
         }
 
-        private void StokOwner_Load(object sender, EventArgs e)
-        {
-            MuatSemuaData();
-        }
-
-        private void MuatSemuaData()
+        private void MuatData()
         {
             try
             {
                 _daftarStok = _controller.GetAllStok();
                 TampilkanTabelStok();
-                TampilkanTabelPermintaan();
+
+                cmbSatuan.DisplayMember = "NamaSatuan";
+                cmbSatuan.ValueMember = "IdSatuan";
+                cmbSatuan.DataSource = _controller.GetAllSatuan();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Gagal memuat data: " + ex.Message, "Error Database",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Gagal memuat data stok: " + ex.Message,
+                    "Error Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -57,9 +54,8 @@ namespace Windforms_Toko_Roti.Views
             DataTable dt = new DataTable();
             dt.Columns.Add("No", typeof(int));
             dt.Columns.Add("Nama Bahan Baku");
-            dt.Columns.Add("Sisa Stok", typeof(int));
-            dt.Columns.Add("Satuan");
-            dt.Columns.Add("Harga Satuan");
+            dt.Columns.Add("Harga");
+            dt.Columns.Add("Kuantitas", typeof(int));
             dt.Columns.Add("Kelipatan");
             dt.Columns.Add("Status");
 
@@ -69,9 +65,8 @@ namespace Windforms_Toko_Roti.Views
                 dt.Rows.Add(
                     no++,
                     item.NamaBahan,
-                    item.Kuantitas,
-                    item.NamaSatuan,
                     string.Format(new CultureInfo("id-ID"), "Rp {0:N0}", item.HargaSatuan),
+                    item.Kuantitas,
                     item.Kelipatan,
                     item.StatusStok
                 );
@@ -82,95 +77,33 @@ namespace Windforms_Toko_Roti.Views
                 dgvStokBahan.Columns["No"].FillWeight = 35;
         }
 
-        private void TampilkanTabelPermintaan()
+        private void btnTambahBahan_Click(object sender, EventArgs e)
         {
-            var daftarPermintaan = _controller.GetPermintaanMenungguAcc();
-
-            DataTable dt = new DataTable();
-            dt.Columns.Add("ID", typeof(int));
-            dt.Columns.Add("Tanggal Pengajuan");
-            dt.Columns.Add("Rincian Bahan Diajukan");
-            dt.Columns.Add("Estimasi Total");
-            dt.Columns.Add("Status");
-
-            foreach (var p in daftarPermintaan)
+            if (cmbSatuan.SelectedValue == null)
             {
-                dt.Rows.Add(
-                    p.IdPengeluaran,
-                    p.Tanggal.ToString("dd/MM/yyyy HH:mm"),
-                    p.RincianBahan,
-                    string.Format(new CultureInfo("id-ID"), "Rp {0:N0}", p.TotalEstimasi),
-                    p.KeteranganStatus
-                );
-            }
-
-            dgvPermintaan.DataSource = dt;
-            if (dgvPermintaan.Columns["ID"] != null)
-                dgvPermintaan.Columns["ID"].FillWeight = 35;
-            if (dgvPermintaan.Columns["Rincian Bahan Diajukan"] != null)
-                dgvPermintaan.Columns["Rincian Bahan Diajukan"].FillWeight = 220;
-        }
-
-        private void btnAcc_Click(object sender, EventArgs e)
-        {
-            if (dgvPermintaan.CurrentRow == null)
-            {
-                MessageBox.Show("Pilih salah satu pengajuan dari Baker pada tabel di bawah terlebih dahulu.",
+                MessageBox.Show("Pilih satuan bahan baku terlebih dahulu.",
                     "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            int idPengeluaran = Convert.ToInt32(dgvPermintaan.CurrentRow.Cells["ID"].Value);
-            string rincian = dgvPermintaan.CurrentRow.Cells["Rincian Bahan Diajukan"].Value.ToString();
-
-            if (MessageBox.Show($"Setujui (ACC) permintaan pembelian bahan berikut?\n\n{rincian}",
-                "Konfirmasi ACC Owner", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            try
             {
-                try
-                {
-                    if (_controller.AccPermintaan(idPengeluaran))
-                    {
-                        MessageBox.Show("Permintaan berhasil di-ACC dan stok bahan baku telah bertambah!",
-                            "Sukses", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        MuatSemuaData();
-                    }
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Gagal melakukan ACC: " + ex.Message,
-                        "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
+                int idSatuan = Convert.ToInt32(cmbSatuan.SelectedValue);
+                int stokAwal = Convert.ToInt32(numStokAwal.Value);
+
+                _controller.TambahBahanBaru(txtNamaBahanBaru.Text, idSatuan, stokAwal);
+
+                MessageBox.Show("Jenis bahan baku baru berhasil ditambahkan!",
+                    "Sukses", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                txtNamaBahanBaru.Clear();
+                numStokAwal.Value = 0;
+                MuatData();
             }
-        }
-
-        private void btnTolak_Click(object sender, EventArgs e)
-        {
-            if (dgvPermintaan.CurrentRow == null)
+            catch (Exception ex)
             {
-                MessageBox.Show("Pilih pengajuan yang ingin ditolak terlebih dahulu.",
-                    "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            int idPengeluaran = Convert.ToInt32(dgvPermintaan.CurrentRow.Cells["ID"].Value);
-
-            if (MessageBox.Show("Tolak dan hapus pengajuan pembelian bahan ini?",
-                "Konfirmasi Tolak", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
-            {
-                try
-                {
-                    if (_controller.TolakPermintaan(idPengeluaran))
-                    {
-                        MessageBox.Show("Pengajuan pembelian bahan berhasil ditolak.",
-                            "Informasi", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        TampilkanTabelPermintaan();
-                    }
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Gagal menolak pengajuan: " + ex.Message,
-                        "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
+                MessageBox.Show(ex.Message, "Gagal Menambah Bahan",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 

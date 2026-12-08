@@ -99,13 +99,14 @@
     <Compile Include="Controllers\DashboardController.cs" />
     <Compile Include="Controllers\DisplayController.cs" />
     <Compile Include="Controllers\KaryawanController.cs" />
+    <Compile Include="Controllers\PengeluaranController.cs" />
     <Compile Include="Controllers\StokController.cs" />
     <Compile Include="Helper\DatabaseConnection.cs" />
     <Compile Include="Models\AuthUsers.cs" />
     <Compile Include="Models\Dashboard.cs" />
     <Compile Include="Models\DisplayRoti.cs" />
     <Compile Include="Models\Karyawan.cs" />
-    <Compile Include="Models\PermintaanBahan.cs" />
+    <Compile Include="Models\Pengeluaran.cs" />
     <Compile Include="Models\StokBahanBaku.cs" />
     <Compile Include="Views\FormDisplayKasir.cs">
       <SubType>Form</SubType>
@@ -179,6 +180,18 @@
     <Compile Include="Views\Login.Designer.cs">
       <DependentUpon>Login.cs</DependentUpon>
     </Compile>
+    <Compile Include="Views\PengeluaranOwner.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\PengeluaranOwner.Designer.cs">
+      <DependentUpon>PengeluaranOwner.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\PengeluaranRestoker.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\PengeluaranRestoker.Designer.cs">
+      <DependentUpon>PengeluaranRestoker.cs</DependentUpon>
+    </Compile>
     <Compile Include="Views\Reference\Akun Pekerja_Owner.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -234,6 +247,12 @@
     </Compile>
     <Compile Include="Views\StokOwner.Designer.cs">
       <DependentUpon>StokOwner.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\StokRestoker.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\StokRestoker.Designer.cs">
+      <DependentUpon>StokRestoker.cs</DependentUpon>
     </Compile>
     <EmbeddedResource Include="Views\FormDisplayKasir.resx">
       <DependentUpon>FormDisplayKasir.cs</DependentUpon>

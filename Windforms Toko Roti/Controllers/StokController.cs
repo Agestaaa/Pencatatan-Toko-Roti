@@ -8,7 +8,7 @@ namespace Windforms_Toko_Roti.Controllers
 {
     public class StokController
     {
-        // 1. Ambil daftar seluruh stok bahan baku (Owner & Baker)
+        // 1. Ambil daftar seluruh stok bahan baku (Owner, Baker, Restoker)
         public List<StokBahanBaku> GetAllStok()
         {
             var list = new List<StokBahanBaku>();
@@ -28,12 +28,14 @@ namespace Windforms_Toko_Roti.Controllers
                     FROM stok_bahan_baku s
                     LEFT JOIN satuan sa ON s.id_satuan = sa.id_satuan
                     LEFT JOIN (
-                        SELECT DISTINCT ON (id_stok_bahan_baku)
-                            id_stok_bahan_baku,
-                            harga_satuan,
-                            berat_satuan
-                        FROM detail_pengeluaran
-                        ORDER BY id_stok_bahan_baku, id_detail_pengeluaran DESC
+                        SELECT DISTINCT ON (dp.id_stok_bahan_baku)
+                            dp.id_stok_bahan_baku,
+                            dp.harga_satuan,
+                            dp.berat_satuan
+                        FROM detail_pengeluaran dp
+                        INNER JOIN pengeluaran p ON dp.id_pengeluaran = p.id_pengeluaran
+                        WHERE p.status = TRUE
+                        ORDER BY dp.id_stok_bahan_baku, dp.id_detail_pengeluaran DESC
                     ) dp ON s.id_stok_bahan_baku = dp.id_stok_bahan_baku
                     ORDER BY s.id_stok_bahan_baku ASC;";
 
@@ -59,7 +61,66 @@ namespace Windforms_Toko_Roti.Controllers
             return list;
         }
 
-        // 2. Ambil daftar roti dari tabel display untuk dipilih Baker saat memasak
+        // 2. OWNER: Ambil daftar satuan dari tabel satuan
+        public List<SatuanBahan> GetAllSatuan()
+        {
+            var list = new List<SatuanBahan>();
+
+            using (var conn = NYAMBUNG.GetConnection())
+            {
+                conn.Open();
+                string query = "SELECT id_satuan, nama_satuan FROM satuan ORDER BY id_satuan ASC;";
+                using (var cmd = new NpgsqlCommand(query, conn))
+                using (var reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        list.Add(new SatuanBahan
+                        {
+                            IdSatuan = Convert.ToInt32(reader["id_satuan"]),
+                            NamaSatuan = reader["nama_satuan"].ToString()
+                        });
+                    }
+                }
+            }
+
+            return list;
+        }
+
+        // 3. OWNER: Tambah master bahan baku baru ke stok_bahan_baku
+        public void TambahBahanBaru(string namaBahan, int idSatuan, int stokAwal)
+        {
+            if (string.IsNullOrWhiteSpace(namaBahan))
+                throw new ArgumentException("Nama bahan baku tidak boleh kosong.");
+
+            using (var conn = NYAMBUNG.GetConnection())
+            {
+                conn.Open();
+
+                string sqlCek = "SELECT COUNT(*) FROM stok_bahan_baku WHERE LOWER(TRIM(nama_bahan)) = LOWER(TRIM(@nama));";
+                using (var cmdCek = new NpgsqlCommand(sqlCek, conn))
+                {
+                    cmdCek.Parameters.AddWithValue("@nama", namaBahan.Trim());
+                    long ada = Convert.ToInt64(cmdCek.ExecuteScalar());
+                    if (ada > 0)
+                        throw new InvalidOperationException($"Bahan baku '{namaBahan.Trim()}' sudah terdaftar.");
+                }
+
+                string sqlInsert = @"
+                    INSERT INTO stok_bahan_baku (nama_bahan, stok, id_satuan)
+                    VALUES (@nama, @stok, @id_satuan);";
+
+                using (var cmdInsert = new NpgsqlCommand(sqlInsert, conn))
+                {
+                    cmdInsert.Parameters.AddWithValue("@nama", namaBahan.Trim());
+                    cmdInsert.Parameters.AddWithValue("@stok", stokAwal);
+                    cmdInsert.Parameters.AddWithValue("@id_satuan", idSatuan);
+                    cmdInsert.ExecuteNonQuery();
+                }
+            }
+        }
+
+        // 4. BAKER: Ambil daftar roti dari tabel display
         public List<MenuRoti> GetDaftarRoti()
         {
             var list = new List<MenuRoti>();
@@ -86,7 +147,7 @@ namespace Windforms_Toko_Roti.Controllers
             return list;
         }
 
-        // 3. Ambil rincian resep berdasarkan roti yang dipilih
+        // 5. BAKER: Ambil rincian resep berdasarkan roti yang dipilih
         public List<ResepBahan> GetResepByDisplay(int idDisplay)
         {
             var list = new List<ResepBahan>();
@@ -130,7 +191,7 @@ namespace Windforms_Toko_Roti.Controllers
             return list;
         }
 
-        // 4. BAKER: Masak roti -> kurangi stok_bahan_baku sesuai resep & catat produksi
+        // 6. BAKER: Masak roti -> kurangi stok_bahan_baku sesuai resep & catat produksi
         public bool MasakRotiKurangiStok(int idDisplay, int jumlahMasak)
         {
             if (jumlahMasak <= 0)
@@ -161,8 +222,7 @@ namespace Windforms_Toko_Roti.Controllers
                                 cmdKurang.Parameters.AddWithValue("@pakai", totalDipakai);
                                 cmdKurang.Parameters.AddWithValue("@id_bahan", bahan.IdStokBahanBaku);
 
-                                int affected = cmdKurang.ExecuteNonQuery();
-                                if (affected == 0)
+                                if (cmdKurang.ExecuteNonQuery() == 0)
                                 {
                                     throw new InvalidOperationException(
                                         $"Stok '{bahan.NamaBahan}' tidak mencukupi (butuh {totalDipakai} {bahan.NamaSatuan}, tersedia {bahan.StokTersedia} {bahan.NamaSatuan}).");
@@ -183,220 +243,6 @@ namespace Windforms_Toko_Roti.Controllers
 
                         trans.Commit();
                         return true;
-                    }
-                    catch
-                    {
-                        trans.Rollback();
-                        throw;
-                    }
-                }
-            }
-        }
-
-        // 5. OWNER: Ambil daftar permintaan pembelian bahan dari Baker yang menunggu ACC
-        public List<PermintaanBahan> GetPermintaanMenungguAcc()
-        {
-            var list = new List<PermintaanBahan>();
-
-            using (var conn = NYAMBUNG.GetConnection())
-            {
-                conn.Open();
-                string query = @"
-                    SELECT 
-                        p.id_pengeluaran,
-                        p.tanggal,
-                        p.status,
-                        p.sampaai,
-                        COALESCE(STRING_AGG(s.nama_bahan || ' (' || dp.kuantitas || 'x ' || dp.berat_satuan || ' ' || COALESCE(sa.nama_satuan, '') || ')', ', '), '-') AS rincian_bahan,
-                        COALESCE(SUM(dp.harga_satuan * dp.kuantitas), 0) AS total_estimasi
-                    FROM pengeluaran p
-                    LEFT JOIN detail_pengeluaran dp ON p.id_pengeluaran = dp.id_pengeluaran
-                    LEFT JOIN stok_bahan_baku s ON dp.id_stok_bahan_baku = s.id_stok_bahan_baku
-                    LEFT JOIN satuan sa ON s.id_satuan = sa.id_satuan
-                    WHERE p.status = FALSE
-                    GROUP BY p.id_pengeluaran, p.tanggal, p.status, p.sampaai
-                    ORDER BY p.tanggal DESC;";
-
-                using (var cmd = new NpgsqlCommand(query, conn))
-                using (var reader = cmd.ExecuteReader())
-                {
-                    while (reader.Read())
-                    {
-                        list.Add(new PermintaanBahan
-                        {
-                            IdPengeluaran = Convert.ToInt32(reader["id_pengeluaran"]),
-                            Tanggal = Convert.ToDateTime(reader["tanggal"]),
-                            StatusAcc = Convert.ToBoolean(reader["status"]),
-                            SudahSampai = Convert.ToBoolean(reader["sampaai"]),
-                            RincianBahan = reader["rincian_bahan"].ToString(),
-                            TotalEstimasi = Convert.ToDecimal(reader["total_estimasi"])
-                        });
-                    }
-                }
-            }
-
-            return list;
-        }
-
-        // 6. BAKER: Ambil riwayat status pengajuan pembelian
-        public List<PermintaanBahan> GetSemuaRiwayatPermintaan()
-        {
-            var list = new List<PermintaanBahan>();
-
-            using (var conn = NYAMBUNG.GetConnection())
-            {
-                conn.Open();
-                string query = @"
-                    SELECT 
-                        p.id_pengeluaran,
-                        p.tanggal,
-                        p.status,
-                        p.sampaai,
-                        COALESCE(STRING_AGG(s.nama_bahan || ' (' || dp.kuantitas || 'x)', ', '), '-') AS rincian_bahan,
-                        COALESCE(SUM(dp.harga_satuan * dp.kuantitas), 0) AS total_estimasi
-                    FROM pengeluaran p
-                    LEFT JOIN detail_pengeluaran dp ON p.id_pengeluaran = dp.id_pengeluaran
-                    LEFT JOIN stok_bahan_baku s ON dp.id_stok_bahan_baku = s.id_stok_bahan_baku
-                    GROUP BY p.id_pengeluaran, p.tanggal, p.status, p.sampaai
-                    ORDER BY p.id_pengeluaran DESC;";
-
-                using (var cmd = new NpgsqlCommand(query, conn))
-                using (var reader = cmd.ExecuteReader())
-                {
-                    while (reader.Read())
-                    {
-                        list.Add(new PermintaanBahan
-                        {
-                            IdPengeluaran = Convert.ToInt32(reader["id_pengeluaran"]),
-                            Tanggal = Convert.ToDateTime(reader["tanggal"]),
-                            StatusAcc = Convert.ToBoolean(reader["status"]),
-                            SudahSampai = Convert.ToBoolean(reader["sampaai"]),
-                            RincianBahan = reader["rincian_bahan"].ToString(),
-                            TotalEstimasi = Convert.ToDecimal(reader["total_estimasi"])
-                        });
-                    }
-                }
-            }
-
-            return list;
-        }
-
-        // 7. OWNER: ACC pengajuan Baker -> status pengeluaran TRUE & stok_bahan_baku otomatis bertambah
-        public bool AccPermintaan(int idPengeluaran)
-        {
-            using (var conn = NYAMBUNG.GetConnection())
-            {
-                conn.Open();
-                using (var trans = conn.BeginTransaction())
-                {
-                    try
-                    {
-                        string sqlStatus = @"
-                            UPDATE pengeluaran 
-                            SET status = TRUE, sampaai = TRUE 
-                            WHERE id_pengeluaran = @id AND status = FALSE;";
-
-                        int barisTerupdate;
-                        using (var cmdStatus = new NpgsqlCommand(sqlStatus, conn, trans))
-                        {
-                            cmdStatus.Parameters.AddWithValue("@id", idPengeluaran);
-                            barisTerupdate = cmdStatus.ExecuteNonQuery();
-                        }
-
-                        if (barisTerupdate == 0)
-                        {
-                            trans.Rollback();
-                            return false;
-                        }
-
-                        string sqlTambahStok = @"
-                            UPDATE stok_bahan_baku s
-                            SET stok = s.stok + dp.total_qty
-                            FROM (
-                                SELECT id_stok_bahan_baku, SUM(kuantitas) AS total_qty
-                                FROM detail_pengeluaran
-                                WHERE id_pengeluaran = @id
-                                GROUP BY id_stok_bahan_baku
-                            ) dp
-                            WHERE s.id_stok_bahan_baku = dp.id_stok_bahan_baku;";
-
-                        using (var cmdStok = new NpgsqlCommand(sqlTambahStok, conn, trans))
-                        {
-                            cmdStok.Parameters.AddWithValue("@id", idPengeluaran);
-                            cmdStok.ExecuteNonQuery();
-                        }
-
-                        trans.Commit();
-                        return true;
-                    }
-                    catch
-                    {
-                        trans.Rollback();
-                        throw;
-                    }
-                }
-            }
-        }
-
-        // 8. OWNER: Tolak pengajuan Baker
-        public bool TolakPermintaan(int idPengeluaran)
-        {
-            using (var conn = NYAMBUNG.GetConnection())
-            {
-                conn.Open();
-                string query = "DELETE FROM pengeluaran WHERE id_pengeluaran = @id AND status = FALSE;";
-                using (var cmd = new NpgsqlCommand(query, conn))
-                {
-                    cmd.Parameters.AddWithValue("@id", idPengeluaran);
-                    return cmd.ExecuteNonQuery() > 0;
-                }
-            }
-        }
-
-        // 9. BAKER: Ajukan permintaan pembelian bahan baku baru ke Owner
-        public void AjukanPembelian(List<ItemPengajuanBaker> daftarItem)
-        {
-            if (daftarItem == null || daftarItem.Count == 0)
-                throw new ArgumentException("Daftar bahan yang diajukan masih kosong.");
-
-            using (var conn = NYAMBUNG.GetConnection())
-            {
-                conn.Open();
-                using (var trans = conn.BeginTransaction())
-                {
-                    try
-                    {
-                        string sqlHeader = @"
-                            INSERT INTO pengeluaran (tanggal, status, sampaai)
-                            VALUES (NOW(), FALSE, FALSE)
-                            RETURNING id_pengeluaran;";
-
-                        int idPengeluaranBaru;
-                        using (var cmdHeader = new NpgsqlCommand(sqlHeader, conn, trans))
-                        {
-                            idPengeluaranBaru = Convert.ToInt32(cmdHeader.ExecuteScalar());
-                        }
-
-                        string sqlDetail = @"
-                            INSERT INTO detail_pengeluaran 
-                                (id_stok_bahan_baku, id_pengeluaran, harga_satuan, berat_satuan, kuantitas)
-                            VALUES 
-                                (@id_bahan, @id_pengeluaran, @harga, @berat, @kuantitas);";
-
-                        foreach (var item in daftarItem)
-                        {
-                            using (var cmdDetail = new NpgsqlCommand(sqlDetail, conn, trans))
-                            {
-                                cmdDetail.Parameters.AddWithValue("@id_bahan", item.IdStokBahanBaku);
-                                cmdDetail.Parameters.AddWithValue("@id_pengeluaran", idPengeluaranBaru);
-                                cmdDetail.Parameters.AddWithValue("@harga", item.HargaSatuan);
-                                cmdDetail.Parameters.AddWithValue("@berat", item.BeratSatuan);
-                                cmdDetail.Parameters.AddWithValue("@kuantitas", item.Kuantitas);
-                                cmdDetail.ExecuteNonQuery();
-                            }
-                        }
-
-                        trans.Commit();
                     }
                     catch
                     {
