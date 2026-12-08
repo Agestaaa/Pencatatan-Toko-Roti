@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using System.Drawing;
 using System.Globalization;
+using System.IO;
+using System.Text.RegularExpressions;
 using System.Windows.Forms;
 using Windforms_Toko_Roti.Controllers;
 using Windforms_Toko_Roti.Models;
@@ -11,17 +13,63 @@ namespace Windforms_Toko_Roti.Views
     public partial class FormDisplayRestoker : Form
     {
         private readonly DisplayController _controller = new DisplayController();
+        private readonly CultureInfo _cultureId = new CultureInfo("id-ID");
+        private readonly OpenFileDialog _ofdFotoRoti = new OpenFileDialog
+        {
+            Title = "Pilih Foto Roti",
+            Filter = "File Gambar (*.jpg;*.jpeg;*.png)|*.jpg;*.jpeg;*.png",
+            Multiselect = false,
+            RestoreDirectory = true,
+            DereferenceLinks = true
+        };
+
         private int? _selectedIdDisplay = null;
+        private string _pathFotoTerpilih = null;
 
         public FormDisplayRestoker()
         {
             InitializeComponent();
 
+            if (picPreviewFoto != null)
+            {
+                picPreviewFoto.SizeMode = PictureBoxSizeMode.Zoom;
+            }
+
             this.Load += (s, e) => MuatDataDisplay();
+            this.FormClosed += (s, e) =>
+            {
+                BersihkanKontrolDisplay();
+                SetPreviewFoto(null);
+                _ofdFotoRoti.Dispose();
+            };
+
             btnRefresh.Click += (s, e) => MuatDataDisplay();
             btnTambah.Click += btnTambah_Click;
             btnUpdate.Click += btnUpdate_Click;
             btnBersihkan.Click += (s, e) => ResetFormInput();
+
+            if (btnPilihFoto != null)
+            {
+                btnPilihFoto.Click += btnPilihFoto_Click;
+            }
+        }
+
+        private void BersihkanKontrolDisplay()
+        {
+            foreach (Control ctrl in flowLayoutPanelDisplay.Controls)
+            {
+                foreach (Control child in ctrl.Controls)
+                {
+                    if (child is PictureBox pb && pb.Image != null)
+                    {
+                        pb.Image.Dispose();
+                        pb.Image = null;
+                    }
+                    child.Dispose();
+                }
+                ctrl.Dispose();
+            }
+            flowLayoutPanelDisplay.Controls.Clear();
         }
 
         public void MuatDataDisplay()
@@ -29,7 +77,7 @@ namespace Windforms_Toko_Roti.Views
             try
             {
                 flowLayoutPanelDisplay.SuspendLayout();
-                flowLayoutPanelDisplay.Controls.Clear();
+                BersihkanKontrolDisplay();
 
                 List<DisplayRoti> daftarRoti = _controller.GetAllDisplay();
 
@@ -64,6 +112,94 @@ namespace Windforms_Toko_Roti.Views
             }
         }
 
+        private void SetPreviewFoto(string pathFoto)
+        {
+            if (picPreviewFoto == null) return;
+
+            if (picPreviewFoto.Image != null)
+            {
+                picPreviewFoto.Image.Dispose();
+                picPreviewFoto.Image = null;
+            }
+
+            picPreviewFoto.Image = MuatGambarAman(pathFoto, maxUkuran: 400);
+        }
+
+        private Image MuatGambarAman(string pathFoto, int? maxUkuran = null)
+        {
+            if (string.IsNullOrWhiteSpace(pathFoto))
+                return null;
+
+            string fullPath = Path.IsPathRooted(pathFoto)
+                ? pathFoto
+                : Path.Combine(AppDomain.CurrentDomain.BaseDirectory, pathFoto);
+
+            if (!File.Exists(fullPath))
+                return null;
+
+            byte[] bytes = File.ReadAllBytes(fullPath);
+            using (var ms = new MemoryStream(bytes))
+            using (var imgAsli = Image.FromStream(ms))
+            {
+                if (!maxUkuran.HasValue)
+                {
+                    return new Bitmap(imgAsli);
+                }
+
+                int batas = maxUkuran.Value;
+                if (imgAsli.Width <= batas && imgAsli.Height <= batas)
+                {
+                    return new Bitmap(imgAsli);
+                }
+
+                double rasio = Math.Min((double)batas / imgAsli.Width, (double)batas / imgAsli.Height);
+                int lebarBaru = Math.Max(1, (int)Math.Round(imgAsli.Width * rasio));
+                int tinggiBaru = Math.Max(1, (int)Math.Round(imgAsli.Height * rasio));
+
+                return new Bitmap(imgAsli, lebarBaru, tinggiBaru);
+            }
+        }
+
+        private string SimpanFotoKeFolderAplikasi(string sourcePath, string namaRoti)
+        {
+            if (string.IsNullOrWhiteSpace(sourcePath))
+                return null;
+
+            string folderTujuan = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "ImagesRoti");
+            Directory.CreateDirectory(folderTujuan);
+
+            string fullFolderTujuan = Path.GetFullPath(folderTujuan)
+                .TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar) + Path.DirectorySeparatorChar;
+            string fullSource = Path.GetFullPath(sourcePath);
+
+            if (fullSource.StartsWith(fullFolderTujuan, StringComparison.OrdinalIgnoreCase))
+            {
+                return Path.Combine("ImagesRoti", Path.GetFileName(fullSource));
+            }
+
+            if (!File.Exists(fullSource))
+                throw new FileNotFoundException("File foto tidak ditemukan.", fullSource);
+
+            string ext = Path.GetExtension(fullSource).ToLowerInvariant();
+            string slugNama = Regex.Replace(namaRoti.ToLowerInvariant(), @"[^a-z0-9]+", "_").Trim('_');
+            if (string.IsNullOrEmpty(slugNama)) slugNama = "roti";
+
+            string namaFileBaru = $"{slugNama}_{Guid.NewGuid().ToString("N").Substring(0, 8)}{ext}";
+            string destPath = Path.Combine(folderTujuan, namaFileBaru);
+
+            File.Copy(fullSource, destPath, overwrite: true);
+            return Path.Combine("ImagesRoti", namaFileBaru);
+        }
+
+        private void btnPilihFoto_Click(object sender, EventArgs e)
+        {
+            if (_ofdFotoRoti.ShowDialog(this) == DialogResult.OK)
+            {
+                _pathFotoTerpilih = _ofdFotoRoti.FileName;
+                SetPreviewFoto(_pathFotoTerpilih);
+            }
+        }
+
         private void PilihRoti(DisplayRoti roti)
         {
             _selectedIdDisplay = roti.IdDisplay;
@@ -72,6 +208,9 @@ namespace Windforms_Toko_Roti.Views
             txtDeskripsi.Text = roti.Deskripsi;
             txtStok.Text = roti.Stok.ToString();
 
+            _pathFotoTerpilih = roti.Foto;
+            SetPreviewFoto(_pathFotoTerpilih);
+
             btnUpdate.Enabled = true;
             lblInfoPilihan.Text = $"Mode Edit: ID #{roti.IdDisplay} ({roti.NamaRoti})";
             lblInfoPilihan.ForeColor = Color.FromArgb(72, 130, 180);
@@ -79,20 +218,26 @@ namespace Windforms_Toko_Roti.Views
             MuatDataDisplay();
         }
 
-        private void ResetFormInput()
+        private void ResetFormInput(bool muatUlangDisplay = true)
         {
             _selectedIdDisplay = null;
+            _pathFotoTerpilih = null;
+
             txtNamaRoti.Clear();
             txtHarga.Clear();
             txtDeskripsi.Clear();
             txtStok.Clear();
+            SetPreviewFoto(null);
 
             btnUpdate.Enabled = false;
             lblInfoPilihan.Text = "Mode: Tambah Roti Baru ke Display";
             lblInfoPilihan.ForeColor = Color.DimGray;
             txtNamaRoti.Focus();
 
-            MuatDataDisplay();
+            if (muatUlangDisplay)
+            {
+                MuatDataDisplay();
+            }
         }
 
         private bool CobaAmbilInput(out decimal harga, out int stok)
@@ -108,7 +253,7 @@ namespace Windforms_Toko_Roti.Views
                 return false;
             }
 
-            if (!decimal.TryParse(txtHarga.Text.Trim(), NumberStyles.Any, new CultureInfo("id-ID"), out harga) || harga <= 0)
+            if (!decimal.TryParse(txtHarga.Text.Trim(), NumberStyles.Any, _cultureId, out harga) || harga <= 0)
             {
                 MessageBox.Show("Harga harus berupa angka lebih dari 0.", "Validasi",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -116,7 +261,7 @@ namespace Windforms_Toko_Roti.Views
                 return false;
             }
 
-            if (!int.TryParse(txtStok.Text.Trim(), NumberStyles.Integer, new CultureInfo("id-ID"), out stok) || stok < 0)
+            if (!int.TryParse(txtStok.Text.Trim(), NumberStyles.Integer, _cultureId, out stok) || stok < 0)
             {
                 MessageBox.Show("Stok harus berupa angka bulat minimal 0.", "Validasi",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -133,12 +278,16 @@ namespace Windforms_Toko_Roti.Views
 
             try
             {
+                string namaBersih = txtNamaRoti.Text.Trim();
+                string fotoTersimpan = SimpanFotoKeFolderAplikasi(_pathFotoTerpilih, namaBersih);
+
                 DisplayRoti baru = new DisplayRoti
                 {
-                    NamaRoti = txtNamaRoti.Text.Trim(),
+                    NamaRoti = namaBersih,
                     Deskripsi = string.IsNullOrWhiteSpace(txtDeskripsi.Text) ? "-" : txtDeskripsi.Text.Trim(),
                     Harga = harga,
-                    Stok = stok
+                    Stok = stok,
+                    Foto = fotoTersimpan
                 };
 
                 _controller.TambahDisplay(baru);
@@ -146,16 +295,15 @@ namespace Windforms_Toko_Roti.Views
                 MessageBox.Show("Data roti berhasil ditambahkan ke display.", "Sukses",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                _selectedIdDisplay = null;
-                txtNamaRoti.Clear();
-                txtHarga.Clear();
-                txtDeskripsi.Clear();
-                txtStok.Clear();
-                btnUpdate.Enabled = false;
-                lblInfoPilihan.Text = "Mode: Tambah Roti Baru ke Display";
-                lblInfoPilihan.ForeColor = Color.DimGray;
-
+                ResetFormInput(muatUlangDisplay: false);
                 MuatDataDisplay();
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(ex.Message, "Nama Roti Sudah Ada",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtNamaRoti.Focus();
+                txtNamaRoti.SelectAll();
             }
             catch (Exception ex)
             {
@@ -177,13 +325,17 @@ namespace Windforms_Toko_Roti.Views
 
             try
             {
+                string namaBersih = txtNamaRoti.Text.Trim();
+                string fotoTersimpan = SimpanFotoKeFolderAplikasi(_pathFotoTerpilih, namaBersih);
+
                 DisplayRoti dataUpdate = new DisplayRoti
                 {
                     IdDisplay = _selectedIdDisplay.Value,
-                    NamaRoti = txtNamaRoti.Text.Trim(),
+                    NamaRoti = namaBersih,
                     Deskripsi = string.IsNullOrWhiteSpace(txtDeskripsi.Text) ? "-" : txtDeskripsi.Text.Trim(),
                     Harga = harga,
-                    Stok = stok
+                    Stok = stok,
+                    Foto = fotoTersimpan
                 };
 
                 _controller.UbahDisplay(dataUpdate);
@@ -191,16 +343,15 @@ namespace Windforms_Toko_Roti.Views
                 MessageBox.Show("Data display berhasil diperbarui.", "Sukses",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                _selectedIdDisplay = null;
-                txtNamaRoti.Clear();
-                txtHarga.Clear();
-                txtDeskripsi.Clear();
-                txtStok.Clear();
-                btnUpdate.Enabled = false;
-                lblInfoPilihan.Text = "Mode: Tambah Roti Baru ke Display";
-                lblInfoPilihan.ForeColor = Color.DimGray;
-
+                ResetFormInput(muatUlangDisplay: false);
                 MuatDataDisplay();
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(ex.Message, "Nama Roti Sudah Digunakan",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtNamaRoti.Focus();
+                txtNamaRoti.SelectAll();
             }
             catch (Exception ex)
             {
@@ -226,7 +377,8 @@ namespace Windforms_Toko_Roti.Views
                 BackColor = Color.FromArgb(248, 247, 236),
                 Location = new Point(31, 14),
                 Size = new Size(87, 92),
-                SizeMode = PictureBoxSizeMode.CenterImage,
+                SizeMode = PictureBoxSizeMode.Zoom,
+                Image = MuatGambarAman(roti.Foto, maxUkuran: 180),
                 Cursor = Cursors.Hand
             };
 
@@ -247,7 +399,7 @@ namespace Windforms_Toko_Roti.Views
                 ForeColor = Color.FromArgb(75, 70, 70),
                 Location = new Point(8, 142),
                 Size = new Size(134, 22),
-                Text = string.Format(new CultureInfo("id-ID"), "Rp. {0:N0}", roti.Harga),
+                Text = string.Format(_cultureId, "Rp. {0:N0}", roti.Harga),
                 TextAlign = ContentAlignment.MiddleCenter,
                 Cursor = Cursors.Hand
             };

@@ -104,6 +104,12 @@
     <Compile Include="Models\Dashboard.cs" />
     <Compile Include="Models\DisplayRoti.cs" />
     <Compile Include="Models\Karyawan.cs" />
+    <Compile Include="Views\FormDisplayBaker.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\FormDisplayBaker.Designer.cs">
+      <DependentUpon>FormDisplayBaker.cs</DependentUpon>
+    </Compile>
     <Compile Include="Views\FormDisplayKasir.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -220,6 +226,9 @@
     <Compile Include="Views\Reference\Stok_Owner.Designer.cs">
       <DependentUpon>Stok_Owner.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="Views\FormDisplayBaker.resx">
+      <DependentUpon>FormDisplayBaker.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Views\FormDisplayKasir.resx">
       <DependentUpon>FormDisplayKasir.cs</DependentUpon>
     </EmbeddedResource>
