@@ -11,7 +11,7 @@ namespace Windforms_Toko_Roti.Database
     public class NYAMBUNG
     {
         private static readonly string connString =
-            "Host=localhost;Port=5432;Database=cloud_bakery;Username=postgres;Password=root";
+            "Host=localhost;Port=5432;Database=cloud_bakery;Username=postgres;Password=entah";
 
         public static NpgsqlConnection GetConnection()
         {
