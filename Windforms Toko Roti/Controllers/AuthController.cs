@@ -91,45 +91,12 @@ namespace Windforms_Toko_Roti.Controllers
                         return (false, "Username atau password salah.", null);
                     }
 
-                    // Catat kehadiran otomatis untuk pekerja (non-pimpinan)
-                    if (!akunTerautentikasi.IsPimpinan)
-                    {
-                        CatatKehadiranHarian(conn, akunTerautentikasi.IdUsers);
-                    }
-
                     return (true, $"Selamat datang, {akunTerautentikasi.NamaLengkap} ({akunTerautentikasi.NamaDivisi})!", akunTerautentikasi);
                 }
             }
             catch (Exception ex)
             {
                 return (false, "Terjadi kesalahan koneksi database: " + ex.Message, null);
-            }
-        }
-
-        private void CatatKehadiranHarian(NpgsqlConnection conn, int idUsers)
-        {
-            // Cek apakah pekerja sudah tercatat absen hari ini agar tidak duplikat
-            string sqlCek = @"
-                SELECT COUNT(*) FROM kehadiran 
-                WHERE id_users = @id_users AND DATE(tanggal) = CURRENT_DATE;";
-
-            using (var cmdCek = new NpgsqlCommand(sqlCek, conn))
-            {
-                cmdCek.Parameters.AddWithValue("@id_users", idUsers);
-                long sudahAbsen = Convert.ToInt64(cmdCek.ExecuteScalar());
-
-                if (sudahAbsen == 0)
-                {
-                    string sqlInsert = @"
-                        INSERT INTO kehadiran (tanggal, status, id_users)
-                        VALUES (CURRENT_TIMESTAMP, 'Hadir', @id_users);";
-
-                    using (var cmdInsert = new NpgsqlCommand(sqlInsert, conn))
-                    {
-                        cmdInsert.Parameters.AddWithValue("@id_users", idUsers);
-                        cmdInsert.ExecuteNonQuery();
-                    }
-                }
             }
         }
     }

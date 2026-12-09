@@ -35,6 +35,9 @@
             this.btnBersihkan = new System.Windows.Forms.Button();
             this.btnUpdate = new System.Windows.Forms.Button();
             this.btnTambah = new System.Windows.Forms.Button();
+            this.btnPilihFoto = new System.Windows.Forms.Button();
+            this.picPreviewFoto = new System.Windows.Forms.PictureBox();
+            this.lblFoto = new System.Windows.Forms.Label();
             this.txtStok = new System.Windows.Forms.TextBox();
             this.lblStok = new System.Windows.Forms.Label();
             this.txtDeskripsi = new System.Windows.Forms.TextBox();
@@ -47,6 +50,7 @@
             this.flowLayoutPanelDisplay = new System.Windows.Forms.FlowLayoutPanel();
             this.pnlTop.SuspendLayout();
             this.pnlInput.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picPreviewFoto)).BeginInit();
             this.SuspendLayout();
             // 
             // pnlTop
@@ -57,7 +61,7 @@
             this.pnlTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlTop.Location = new System.Drawing.Point(0, 0);
             this.pnlTop.Name = "pnlTop";
-            this.pnlTop.Size = new System.Drawing.Size(820, 48);
+            this.pnlTop.Size = new System.Drawing.Size(840, 48);
             this.pnlTop.TabIndex = 0;
             // 
             // btnRefresh
@@ -68,7 +72,7 @@
             this.btnRefresh.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnRefresh.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnRefresh.ForeColor = System.Drawing.Color.White;
-            this.btnRefresh.Location = new System.Drawing.Point(710, 9);
+            this.btnRefresh.Location = new System.Drawing.Point(730, 9);
             this.btnRefresh.Name = "btnRefresh";
             this.btnRefresh.Size = new System.Drawing.Size(95, 30);
             this.btnRefresh.TabIndex = 1;
@@ -88,10 +92,14 @@
             // 
             // pnlInput
             // 
+            this.pnlInput.AutoScroll = true;
             this.pnlInput.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(247)))), ((int)(((byte)(236)))));
             this.pnlInput.Controls.Add(this.btnBersihkan);
             this.pnlInput.Controls.Add(this.btnUpdate);
             this.pnlInput.Controls.Add(this.btnTambah);
+            this.pnlInput.Controls.Add(this.btnPilihFoto);
+            this.pnlInput.Controls.Add(this.picPreviewFoto);
+            this.pnlInput.Controls.Add(this.lblFoto);
             this.pnlInput.Controls.Add(this.txtStok);
             this.pnlInput.Controls.Add(this.lblStok);
             this.pnlInput.Controls.Add(this.txtDeskripsi);
@@ -105,7 +113,7 @@
             this.pnlInput.Location = new System.Drawing.Point(0, 48);
             this.pnlInput.Name = "pnlInput";
             this.pnlInput.Padding = new System.Windows.Forms.Padding(12);
-            this.pnlInput.Size = new System.Drawing.Size(250, 472);
+            this.pnlInput.Size = new System.Drawing.Size(256, 552);
             this.pnlInput.TabIndex = 1;
             // 
             // btnBersihkan
@@ -116,10 +124,10 @@
             this.btnBersihkan.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnBersihkan.Font = new System.Drawing.Font("Segoe UI", 8.5F);
             this.btnBersihkan.ForeColor = System.Drawing.Color.Black;
-            this.btnBersihkan.Location = new System.Drawing.Point(14, 348);
+            this.btnBersihkan.Location = new System.Drawing.Point(14, 495);
             this.btnBersihkan.Name = "btnBersihkan";
             this.btnBersihkan.Size = new System.Drawing.Size(220, 28);
-            this.btnBersihkan.TabIndex = 11;
+            this.btnBersihkan.TabIndex = 14;
             this.btnBersihkan.Text = "Bersihkan / Mode Tambah";
             this.btnBersihkan.UseVisualStyleBackColor = false;
             // 
@@ -132,10 +140,10 @@
             this.btnUpdate.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnUpdate.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold);
             this.btnUpdate.ForeColor = System.Drawing.Color.White;
-            this.btnUpdate.Location = new System.Drawing.Point(129, 305);
+            this.btnUpdate.Location = new System.Drawing.Point(129, 452);
             this.btnUpdate.Name = "btnUpdate";
             this.btnUpdate.Size = new System.Drawing.Size(105, 34);
-            this.btnUpdate.TabIndex = 10;
+            this.btnUpdate.TabIndex = 13;
             this.btnUpdate.Text = "Update";
             this.btnUpdate.UseVisualStyleBackColor = false;
             // 
@@ -147,17 +155,54 @@
             this.btnTambah.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnTambah.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold);
             this.btnTambah.ForeColor = System.Drawing.Color.White;
-            this.btnTambah.Location = new System.Drawing.Point(14, 305);
+            this.btnTambah.Location = new System.Drawing.Point(14, 452);
             this.btnTambah.Name = "btnTambah";
             this.btnTambah.Size = new System.Drawing.Size(105, 34);
-            this.btnTambah.TabIndex = 9;
+            this.btnTambah.TabIndex = 12;
             this.btnTambah.Text = "Tambah";
             this.btnTambah.UseVisualStyleBackColor = false;
+            // 
+            // btnPilihFoto
+            // 
+            this.btnPilihFoto.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(236)))), ((int)(((byte)(214)))));
+            this.btnPilihFoto.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnPilihFoto.FlatAppearance.BorderColor = System.Drawing.Color.Silver;
+            this.btnPilihFoto.FlatAppearance.BorderSize = 1;
+            this.btnPilihFoto.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnPilihFoto.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
+            this.btnPilihFoto.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(45)))), ((int)(((byte)(45)))));
+            this.btnPilihFoto.Location = new System.Drawing.Point(108, 336);
+            this.btnPilihFoto.Name = "btnPilihFoto";
+            this.btnPilihFoto.Size = new System.Drawing.Size(126, 28);
+            this.btnPilihFoto.TabIndex = 11;
+            this.btnPilihFoto.Text = "Pilih Foto...";
+            this.btnPilihFoto.UseVisualStyleBackColor = false;
+            // 
+            // picPreviewFoto
+            // 
+            this.picPreviewFoto.BackColor = System.Drawing.Color.White;
+            this.picPreviewFoto.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.picPreviewFoto.Location = new System.Drawing.Point(14, 326);
+            this.picPreviewFoto.Name = "picPreviewFoto";
+            this.picPreviewFoto.Size = new System.Drawing.Size(84, 84);
+            this.picPreviewFoto.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picPreviewFoto.TabIndex = 10;
+            this.picPreviewFoto.TabStop = false;
+            // 
+            // lblFoto
+            // 
+            this.lblFoto.AutoSize = true;
+            this.lblFoto.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblFoto.Location = new System.Drawing.Point(14, 304);
+            this.lblFoto.Name = "lblFoto";
+            this.lblFoto.Size = new System.Drawing.Size(66, 15);
+            this.lblFoto.TabIndex = 9;
+            this.lblFoto.Text = "Foto Roti";
             // 
             // txtStok
             // 
             this.txtStok.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.txtStok.Location = new System.Drawing.Point(14, 262);
+            this.txtStok.Location = new System.Drawing.Point(14, 268);
             this.txtStok.Name = "txtStok";
             this.txtStok.Size = new System.Drawing.Size(220, 24);
             this.txtStok.TabIndex = 8;
@@ -166,7 +211,7 @@
             // 
             this.lblStok.AutoSize = true;
             this.lblStok.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblStok.Location = new System.Drawing.Point(14, 242);
+            this.lblStok.Location = new System.Drawing.Point(14, 248);
             this.lblStok.Name = "lblStok";
             this.lblStok.Size = new System.Drawing.Size(75, 15);
             this.lblStok.TabIndex = 7;
@@ -175,17 +220,17 @@
             // txtDeskripsi
             // 
             this.txtDeskripsi.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtDeskripsi.Location = new System.Drawing.Point(14, 170);
+            this.txtDeskripsi.Location = new System.Drawing.Point(14, 174);
             this.txtDeskripsi.Multiline = true;
             this.txtDeskripsi.Name = "txtDeskripsi";
-            this.txtDeskripsi.Size = new System.Drawing.Size(220, 60);
+            this.txtDeskripsi.Size = new System.Drawing.Size(220, 62);
             this.txtDeskripsi.TabIndex = 6;
             // 
             // lblDeskripsi
             // 
             this.lblDeskripsi.AutoSize = true;
             this.lblDeskripsi.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblDeskripsi.Location = new System.Drawing.Point(14, 150);
+            this.lblDeskripsi.Location = new System.Drawing.Point(14, 154);
             this.lblDeskripsi.Name = "lblDeskripsi";
             this.lblDeskripsi.Size = new System.Drawing.Size(61, 15);
             this.lblDeskripsi.TabIndex = 5;
@@ -194,7 +239,7 @@
             // txtHarga
             // 
             this.txtHarga.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.txtHarga.Location = new System.Drawing.Point(14, 115);
+            this.txtHarga.Location = new System.Drawing.Point(14, 118);
             this.txtHarga.Name = "txtHarga";
             this.txtHarga.Size = new System.Drawing.Size(220, 24);
             this.txtHarga.TabIndex = 4;
@@ -203,7 +248,7 @@
             // 
             this.lblHarga.AutoSize = true;
             this.lblHarga.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblHarga.Location = new System.Drawing.Point(14, 95);
+            this.lblHarga.Location = new System.Drawing.Point(14, 98);
             this.lblHarga.Name = "lblHarga";
             this.lblHarga.Size = new System.Drawing.Size(74, 15);
             this.lblHarga.TabIndex = 3;
@@ -212,7 +257,7 @@
             // txtNamaRoti
             // 
             this.txtNamaRoti.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.txtNamaRoti.Location = new System.Drawing.Point(14, 60);
+            this.txtNamaRoti.Location = new System.Drawing.Point(14, 62);
             this.txtNamaRoti.Name = "txtNamaRoti";
             this.txtNamaRoti.Size = new System.Drawing.Size(220, 24);
             this.txtNamaRoti.TabIndex = 2;
@@ -221,7 +266,7 @@
             // 
             this.lblNamaRoti.AutoSize = true;
             this.lblNamaRoti.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblNamaRoti.Location = new System.Drawing.Point(14, 40);
+            this.lblNamaRoti.Location = new System.Drawing.Point(14, 42);
             this.lblNamaRoti.Name = "lblNamaRoti";
             this.lblNamaRoti.Size = new System.Drawing.Size(75, 15);
             this.lblNamaRoti.TabIndex = 1;
@@ -243,17 +288,17 @@
             this.flowLayoutPanelDisplay.AutoScroll = true;
             this.flowLayoutPanelDisplay.BackColor = System.Drawing.Color.White;
             this.flowLayoutPanelDisplay.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.flowLayoutPanelDisplay.Location = new System.Drawing.Point(250, 48);
+            this.flowLayoutPanelDisplay.Location = new System.Drawing.Point(256, 48);
             this.flowLayoutPanelDisplay.Name = "flowLayoutPanelDisplay";
             this.flowLayoutPanelDisplay.Padding = new System.Windows.Forms.Padding(12);
-            this.flowLayoutPanelDisplay.Size = new System.Drawing.Size(570, 472);
+            this.flowLayoutPanelDisplay.Size = new System.Drawing.Size(584, 552);
             this.flowLayoutPanelDisplay.TabIndex = 2;
             // 
             // FormDisplayRestoker
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(820, 520);
+            this.ClientSize = new System.Drawing.Size(840, 600);
             this.Controls.Add(this.flowLayoutPanelDisplay);
             this.Controls.Add(this.pnlInput);
             this.Controls.Add(this.pnlTop);
@@ -263,6 +308,7 @@
             this.pnlTop.PerformLayout();
             this.pnlInput.ResumeLayout(false);
             this.pnlInput.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picPreviewFoto)).EndInit();
             this.ResumeLayout(false);
         }
 
@@ -281,6 +327,9 @@
         private System.Windows.Forms.TextBox txtDeskripsi;
         private System.Windows.Forms.Label lblStok;
         private System.Windows.Forms.TextBox txtStok;
+        private System.Windows.Forms.Label lblFoto;
+        private System.Windows.Forms.PictureBox picPreviewFoto;
+        private System.Windows.Forms.Button btnPilihFoto;
         private System.Windows.Forms.Button btnTambah;
         private System.Windows.Forms.Button btnUpdate;
         private System.Windows.Forms.Button btnBersihkan;

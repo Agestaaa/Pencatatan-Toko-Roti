@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -100,12 +100,22 @@
     <Compile Include="Controllers\DisplayController.cs" />
     <Compile Include="Controllers\KaryawanController.cs" />
     <Compile Include="Controllers\PenjualanController.cs" />
+    <Compile Include="Controllers\PengeluaranController.cs" />
+    <Compile Include="Controllers\StokController.cs" />
     <Compile Include="Helper\DatabaseConnection.cs" />
     <Compile Include="Models\AuthUsers.cs" />
     <Compile Include="Models\Dashboard.cs" />
     <Compile Include="Models\DisplayRoti.cs" />
     <Compile Include="Models\Karyawan.cs" />
     <Compile Include="Models\Penjualan.cs" />
+    <Compile Include="Views\FormDisplayBaker.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\FormDisplayBaker.Designer.cs">
+      <DependentUpon>FormDisplayBaker.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pengeluaran.cs" />
+    <Compile Include="Models\StokBahanBaku.cs" />
     <Compile Include="Views\FormDisplayKasir.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -178,6 +188,18 @@
     <Compile Include="Views\Masuk.Designer.cs">
       <DependentUpon>Masuk.cs</DependentUpon>
     </Compile>
+    <Compile Include="Views\PengeluaranOwner.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\PengeluaranOwner.Designer.cs">
+      <DependentUpon>PengeluaranOwner.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\PengeluaranRestoker.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\PengeluaranRestoker.Designer.cs">
+      <DependentUpon>PengeluaranRestoker.cs</DependentUpon>
+    </Compile>
     <Compile Include="Views\Reference\Akun Pekerja_Owner.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -221,6 +243,27 @@
     </Compile>
     <Compile Include="Views\Reference\Stok_Owner.Designer.cs">
       <DependentUpon>Stok_Owner.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Views\FormDisplayBaker.resx">
+      <DependentUpon>FormDisplayBaker.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Include="Views\StokBaker.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\StokBaker.Designer.cs">
+      <DependentUpon>StokBaker.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\StokOwner.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\StokOwner.Designer.cs">
+      <DependentUpon>StokOwner.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Views\StokRestoker.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Views\StokRestoker.Designer.cs">
+      <DependentUpon>StokRestoker.cs</DependentUpon>
     </Compile>
     <EmbeddedResource Include="Views\FormDisplayKasir.resx">
       <DependentUpon>FormDisplayKasir.cs</DependentUpon>

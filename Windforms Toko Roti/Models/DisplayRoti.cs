@@ -44,5 +44,7 @@ namespace Windforms_Toko_Roti.Models
                 _stok = value;
             }
         }
+
+        public string Foto { get; set; }
     }
 }

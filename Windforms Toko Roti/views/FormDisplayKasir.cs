@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Drawing;
 using System.Globalization;
+using System.IO;
 using System.Windows.Forms;
 using Windforms_Toko_Roti.Controllers;
 using Windforms_Toko_Roti.Models;
@@ -11,12 +12,14 @@ namespace Windforms_Toko_Roti.Views
     public partial class FormDisplayKasir : Form
     {
         private readonly DisplayController _controller = new DisplayController();
+        private readonly CultureInfo _cultureId = new CultureInfo("id-ID");
 
         public FormDisplayKasir()
         {
             InitializeComponent();
             btnRefresh.BringToFront();
             this.Load += FormDisplayKasir_Load;
+            this.FormClosed += (s, e) => BersihkanKontrolDisplay();
             btnRefresh.Click += btnRefresh_Click;
             flowLayoutPanelKasir.SizeChanged += flowLayoutPanelKasir_SizeChanged;
         }
@@ -52,12 +55,65 @@ namespace Windforms_Toko_Roti.Views
             flowLayoutPanelKasir.Padding = new Padding(paddingKiri, 10, 0, 10);
         }
 
+        private void BersihkanKontrolDisplay()
+        {
+            foreach (Control ctrl in flowLayoutPanelKasir.Controls)
+            {
+                foreach (Control child in ctrl.Controls)
+                {
+                    if (child is PictureBox pb && pb.Image != null)
+                    {
+                        pb.Image.Dispose();
+                        pb.Image = null;
+                    }
+                    child.Dispose();
+                }
+                ctrl.Dispose();
+            }
+            flowLayoutPanelKasir.Controls.Clear();
+        }
+
+        private Image MuatGambarAman(string pathFoto, int? maxUkuran = null)
+        {
+            if (string.IsNullOrWhiteSpace(pathFoto))
+                return null;
+
+            string fullPath = Path.IsPathRooted(pathFoto)
+                ? pathFoto
+                : Path.Combine(AppDomain.CurrentDomain.BaseDirectory, pathFoto);
+
+            if (!File.Exists(fullPath))
+                return null;
+
+            byte[] bytes = File.ReadAllBytes(fullPath);
+            using (var ms = new MemoryStream(bytes))
+            using (var imgAsli = Image.FromStream(ms))
+            {
+                if (!maxUkuran.HasValue)
+                {
+                    return new Bitmap(imgAsli);
+                }
+
+                int batas = maxUkuran.Value;
+                if (imgAsli.Width <= batas && imgAsli.Height <= batas)
+                {
+                    return new Bitmap(imgAsli);
+                }
+
+                double rasio = Math.Min((double)batas / imgAsli.Width, (double)batas / imgAsli.Height);
+                int lebarBaru = Math.Max(1, (int)Math.Round(imgAsli.Width * rasio));
+                int tinggiBaru = Math.Max(1, (int)Math.Round(imgAsli.Height * rasio));
+
+                return new Bitmap(imgAsli, lebarBaru, tinggiBaru);
+            }
+        }
+
         public void MuatDataDisplay()
         {
             try
             {
                 flowLayoutPanelKasir.SuspendLayout();
-                flowLayoutPanelKasir.Controls.Clear();
+                BersihkanKontrolDisplay();
                 RatakanTengahFlowLayout();
 
                 List<DisplayRoti> daftarRoti = _controller.GetAllDisplay();
@@ -107,7 +163,8 @@ namespace Windforms_Toko_Roti.Views
                 BackColor = Color.FromArgb(248, 247, 236),
                 Location = new Point(31, 14),
                 Size = new Size(87, 92),
-                SizeMode = PictureBoxSizeMode.Zoom
+                SizeMode = PictureBoxSizeMode.Zoom,
+                Image = MuatGambarAman(roti.Foto, maxUkuran: 180)
             };
 
             Label lblNama = new Label
@@ -126,7 +183,7 @@ namespace Windforms_Toko_Roti.Views
                 ForeColor = Color.FromArgb(75, 70, 70),
                 Location = new Point(8, 142),
                 Size = new Size(134, 22),
-                Text = string.Format(new CultureInfo("id-ID"), "Rp. {0:N0}", roti.Harga),
+                Text = string.Format(_cultureId, "Rp. {0:N0}", roti.Harga),
                 TextAlign = ContentAlignment.MiddleCenter
             };
 

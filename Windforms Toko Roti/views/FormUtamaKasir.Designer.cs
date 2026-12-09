@@ -29,7 +29,6 @@
         private void InitializeComponent()
         {
             this.pnlSidebar = new System.Windows.Forms.Panel();
-            this.btnPresensi = new System.Windows.Forms.Button();
             this.btnLogout = new System.Windows.Forms.Button();
             this.btnDisplay = new System.Windows.Forms.Button();
             this.btnPenjualan = new System.Windows.Forms.Button();
@@ -44,7 +43,6 @@
             // pnlSidebar
             // 
             this.pnlSidebar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(225)))), ((int)(((byte)(145)))), ((int)(((byte)(171)))));
-            this.pnlSidebar.Controls.Add(this.btnPresensi);
             this.pnlSidebar.Controls.Add(this.btnLogout);
             this.pnlSidebar.Controls.Add(this.btnDisplay);
             this.pnlSidebar.Controls.Add(this.btnPenjualan);
@@ -58,17 +56,6 @@
             this.pnlSidebar.Name = "pnlSidebar";
             this.pnlSidebar.Size = new System.Drawing.Size(229, 720);
             this.pnlSidebar.TabIndex = 1;
-            // 
-            // btnPresensi
-            // 
-            this.btnPresensi.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold);
-            this.btnPresensi.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(199)))), ((int)(((byte)(108)))), ((int)(((byte)(140)))));
-            this.btnPresensi.Location = new System.Drawing.Point(13, 633);
-            this.btnPresensi.Name = "btnPresensi";
-            this.btnPresensi.Size = new System.Drawing.Size(203, 34);
-            this.btnPresensi.TabIndex = 10;
-            this.btnPresensi.Text = "Presensi";
-            this.btnPresensi.UseVisualStyleBackColor = true;
             // 
             // btnLogout
             // 
@@ -202,6 +189,5 @@
         private System.Windows.Forms.Label lblBrandTitle;
         private System.Windows.Forms.Label lblLogoIcon;
         private System.Windows.Forms.Panel pnlKonten;
-        private System.Windows.Forms.Button btnPresensi;
     }
 }

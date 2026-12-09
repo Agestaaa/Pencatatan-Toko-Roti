@@ -29,24 +29,22 @@
         private void InitializeComponent()
         {
             this.pnlSidebar = new System.Windows.Forms.Panel();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.btnPresensi = new System.Windows.Forms.Button();
+            this.btnDisplay = new System.Windows.Forms.Button();
+            this.btnStokBahan = new System.Windows.Forms.Button();
             this.btnLogout = new System.Windows.Forms.Button();
             this.lblMenuTitle = new System.Windows.Forms.Label();
             this.lblBrandSub = new System.Windows.Forms.Label();
             this.lblBrandTitle = new System.Windows.Forms.Label();
             this.lblLogoIcon = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.btnStokBahan = new System.Windows.Forms.Button();
             this.pnlSidebar.SuspendLayout();
             this.SuspendLayout();
             // 
             // pnlSidebar
             // 
             this.pnlSidebar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(225)))), ((int)(((byte)(145)))), ((int)(((byte)(171)))));
+            this.pnlSidebar.Controls.Add(this.btnDisplay);
             this.pnlSidebar.Controls.Add(this.btnStokBahan);
-            this.pnlSidebar.Controls.Add(this.panel1);
-            this.pnlSidebar.Controls.Add(this.btnPresensi);
             this.pnlSidebar.Controls.Add(this.btnLogout);
             this.pnlSidebar.Controls.Add(this.lblMenuTitle);
             this.pnlSidebar.Controls.Add(this.lblBrandSub);
@@ -54,28 +52,48 @@
             this.pnlSidebar.Controls.Add(this.lblLogoIcon);
             this.pnlSidebar.Dock = System.Windows.Forms.DockStyle.Left;
             this.pnlSidebar.Location = new System.Drawing.Point(0, 0);
-            this.pnlSidebar.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.pnlSidebar.Margin = new System.Windows.Forms.Padding(0);
             this.pnlSidebar.Name = "pnlSidebar";
             this.pnlSidebar.Size = new System.Drawing.Size(229, 720);
             this.pnlSidebar.TabIndex = 3;
             // 
-            // panel1
+            // btnDisplay
             // 
-            this.panel1.Location = new System.Drawing.Point(225, 0);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(931, 720);
-            this.panel1.TabIndex = 3;
+            this.btnDisplay.BackColor = System.Drawing.Color.Transparent;
+            this.btnDisplay.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnDisplay.FlatAppearance.BorderSize = 0;
+            this.btnDisplay.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(212)))), ((int)(((byte)(126)))), ((int)(((byte)(155)))));
+            this.btnDisplay.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnDisplay.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
+            this.btnDisplay.ForeColor = System.Drawing.Color.White;
+            this.btnDisplay.Location = new System.Drawing.Point(13, 202);
+            this.btnDisplay.Margin = new System.Windows.Forms.Padding(0);
+            this.btnDisplay.Name = "btnDisplay";
+            this.btnDisplay.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
+            this.btnDisplay.Size = new System.Drawing.Size(203, 44);
+            this.btnDisplay.TabIndex = 12;
+            this.btnDisplay.Text = "Display";
+            this.btnDisplay.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnDisplay.UseVisualStyleBackColor = false;
             // 
-            // btnPresensi
+            // btnStokBahan
             // 
-            this.btnPresensi.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold);
-            this.btnPresensi.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(199)))), ((int)(((byte)(108)))), ((int)(((byte)(140)))));
-            this.btnPresensi.Location = new System.Drawing.Point(13, 633);
-            this.btnPresensi.Name = "btnPresensi";
-            this.btnPresensi.Size = new System.Drawing.Size(203, 34);
-            this.btnPresensi.TabIndex = 10;
-            this.btnPresensi.Text = "Presensi";
-            this.btnPresensi.UseVisualStyleBackColor = true;
+            this.btnStokBahan.BackColor = System.Drawing.Color.Transparent;
+            this.btnStokBahan.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnStokBahan.FlatAppearance.BorderSize = 0;
+            this.btnStokBahan.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(212)))), ((int)(((byte)(126)))), ((int)(((byte)(155)))));
+            this.btnStokBahan.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnStokBahan.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
+            this.btnStokBahan.ForeColor = System.Drawing.Color.White;
+            this.btnStokBahan.Location = new System.Drawing.Point(13, 153);
+            this.btnStokBahan.Margin = new System.Windows.Forms.Padding(0);
+            this.btnStokBahan.Name = "btnStokBahan";
+            this.btnStokBahan.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
+            this.btnStokBahan.Size = new System.Drawing.Size(203, 44);
+            this.btnStokBahan.TabIndex = 11;
+            this.btnStokBahan.Text = "Stok Bahan Baku";
+            this.btnStokBahan.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnStokBahan.UseVisualStyleBackColor = false;
             // 
             // btnLogout
             // 
@@ -86,7 +104,7 @@
             this.btnLogout.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold);
             this.btnLogout.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(199)))), ((int)(((byte)(108)))), ((int)(((byte)(140)))));
             this.btnLogout.Location = new System.Drawing.Point(13, 674);
-            this.btnLogout.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnLogout.Margin = new System.Windows.Forms.Padding(0);
             this.btnLogout.Name = "btnLogout";
             this.btnLogout.Size = new System.Drawing.Size(203, 34);
             this.btnLogout.TabIndex = 2;
@@ -99,6 +117,7 @@
             this.lblMenuTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
             this.lblMenuTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(253)))), ((int)(((byte)(232)))), ((int)(((byte)(240)))));
             this.lblMenuTitle.Location = new System.Drawing.Point(24, 112);
+            this.lblMenuTitle.Margin = new System.Windows.Forms.Padding(0);
             this.lblMenuTitle.Name = "lblMenuTitle";
             this.lblMenuTitle.Size = new System.Drawing.Size(123, 23);
             this.lblMenuTitle.TabIndex = 6;
@@ -110,6 +129,7 @@
             this.lblBrandSub.Font = new System.Drawing.Font("Segoe UI", 11.25F);
             this.lblBrandSub.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(253)))), ((int)(((byte)(242)))), ((int)(((byte)(246)))));
             this.lblBrandSub.Location = new System.Drawing.Point(89, 53);
+            this.lblBrandSub.Margin = new System.Windows.Forms.Padding(0);
             this.lblBrandSub.Name = "lblBrandSub";
             this.lblBrandSub.Size = new System.Drawing.Size(68, 25);
             this.lblBrandSub.TabIndex = 7;
@@ -121,6 +141,7 @@
             this.lblBrandTitle.Font = new System.Drawing.Font("Lucida Calligraphy", 16F, System.Drawing.FontStyle.Bold);
             this.lblBrandTitle.ForeColor = System.Drawing.Color.White;
             this.lblBrandTitle.Location = new System.Drawing.Point(85, 22);
+            this.lblBrandTitle.Margin = new System.Windows.Forms.Padding(0);
             this.lblBrandTitle.Name = "lblBrandTitle";
             this.lblBrandTitle.Size = new System.Drawing.Size(100, 36);
             this.lblBrandTitle.TabIndex = 8;
@@ -132,6 +153,7 @@
             this.lblLogoIcon.Font = new System.Drawing.Font("Georgia", 22F, System.Drawing.FontStyle.Bold);
             this.lblLogoIcon.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(190)))), ((int)(((byte)(95)))), ((int)(((byte)(130)))));
             this.lblLogoIcon.Location = new System.Drawing.Point(24, 25);
+            this.lblLogoIcon.Margin = new System.Windows.Forms.Padding(0);
             this.lblLogoIcon.Name = "lblLogoIcon";
             this.lblLogoIcon.Size = new System.Drawing.Size(53, 54);
             this.lblLogoIcon.TabIndex = 9;
@@ -140,29 +162,13 @@
             // 
             // panel2
             // 
-            this.panel2.Location = new System.Drawing.Point(229, 3);
+            this.panel2.BackColor = System.Drawing.Color.White;
+            this.panel2.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel2.Location = new System.Drawing.Point(229, 0);
+            this.panel2.Margin = new System.Windows.Forms.Padding(0);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(931, 720);
             this.panel2.TabIndex = 4;
-            // 
-            // btnStokBahan
-            // 
-            this.btnStokBahan.BackColor = System.Drawing.Color.Transparent;
-            this.btnStokBahan.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnStokBahan.FlatAppearance.BorderSize = 0;
-            this.btnStokBahan.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(212)))), ((int)(((byte)(126)))), ((int)(((byte)(155)))));
-            this.btnStokBahan.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnStokBahan.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
-            this.btnStokBahan.ForeColor = System.Drawing.Color.White;
-            this.btnStokBahan.Location = new System.Drawing.Point(13, 153);
-            this.btnStokBahan.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.btnStokBahan.Name = "btnStokBahan";
-            this.btnStokBahan.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
-            this.btnStokBahan.Size = new System.Drawing.Size(203, 44);
-            this.btnStokBahan.TabIndex = 11;
-            this.btnStokBahan.Text = "Stok Bahan Baku";
-            this.btnStokBahan.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnStokBahan.UseVisualStyleBackColor = false;
             // 
             // FormUtamaBaker
             // 
@@ -171,6 +177,7 @@
             this.ClientSize = new System.Drawing.Size(1160, 720);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.pnlSidebar);
+            this.Margin = new System.Windows.Forms.Padding(0);
             this.Name = "FormUtamaBaker";
             this.Text = "FormUtamaBaker";
             this.pnlSidebar.ResumeLayout(false);
@@ -182,8 +189,6 @@
         #endregion
 
         private System.Windows.Forms.Panel pnlSidebar;
-        private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.Button btnPresensi;
         private System.Windows.Forms.Button btnLogout;
         private System.Windows.Forms.Label lblMenuTitle;
         private System.Windows.Forms.Label lblBrandSub;
@@ -191,5 +196,6 @@
         private System.Windows.Forms.Label lblLogoIcon;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Button btnStokBahan;
+        private System.Windows.Forms.Button btnDisplay;
     }
 }
