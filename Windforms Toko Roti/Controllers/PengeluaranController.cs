@@ -25,8 +25,7 @@ namespace Windforms_Toko_Roti.Controllers
                         p.status,
                         s.nama_bahan,
                         dp.kuantitas,
-                        COALESCE(dp.berat_satuan, 1) AS berat_satuan,
-                        COALESCE(sa.nama_satuan, 'Kg') AS nama_satuan,
+                        COALESCE(sa.nama_satuan, '-') AS nama_satuan,
                         dp.harga_satuan,
                         (dp.harga_satuan * dp.kuantitas) AS harga_total
                     FROM detail_pengeluaran dp
@@ -49,7 +48,6 @@ namespace Windforms_Toko_Roti.Controllers
                             StatusAcc = Convert.ToBoolean(reader["status"]),
                             NamaBahan = reader["nama_bahan"].ToString(),
                             Kuantitas = Convert.ToInt32(reader["kuantitas"]),
-                            BeratSatuan = Convert.ToDecimal(reader["berat_satuan"]),
                             NamaSatuan = reader["nama_satuan"].ToString(),
                             HargaSatuan = Convert.ToDecimal(reader["harga_satuan"]),
                             HargaTotal = Convert.ToDecimal(reader["harga_total"])
@@ -74,7 +72,10 @@ namespace Windforms_Toko_Roti.Controllers
                         p.id_pengeluaran,
                         p.tanggal,
                         p.status,
-                        COALESCE(STRING_AGG(s.nama_bahan || ' (' || dp.kuantitas || 'x ' || dp.berat_satuan || ' ' || COALESCE(sa.nama_satuan, '') || ')', ', '), '-') AS rincian_bahan,
+                        COALESCE(STRING_AGG(
+                            s.nama_bahan || ' (' || dp.kuantitas || ' x ' || COALESCE(dp.berat_satuan, 1) || ' ' || COALESCE(sa.nama_satuan, '') || ')', 
+                            ', '
+                        ), '-') AS rincian_bahan,
                         COALESCE(SUM(dp.harga_satuan * dp.kuantitas), 0) AS total_estimasi
                     FROM pengeluaran p
                     LEFT JOIN detail_pengeluaran dp ON p.id_pengeluaran = dp.id_pengeluaran
@@ -104,7 +105,7 @@ namespace Windforms_Toko_Roti.Controllers
             return list;
         }
 
-        // 3. RESTOKER: Ajukan pengeluaran pembelian bahan baku baru ke Owner
+        // 3. RESTOKER: Ajukan pengeluaran pembelian bahan baku baru ke Owner (menyimpan kuantitas & berat_satuan/kelipatan)
         public void AjukanPengeluaran(List<ItemPengajuanRestoker> daftarItem)
         {
             if (daftarItem == null || daftarItem.Count == 0)
@@ -132,7 +133,7 @@ namespace Windforms_Toko_Roti.Controllers
                             INSERT INTO detail_pengeluaran 
                                 (id_stok_bahan_baku, id_pengeluaran, harga_satuan, berat_satuan, kuantitas)
                             VALUES 
-                                (@id_bahan, @id_pengeluaran, @harga, @berat, @kuantitas);";
+                                (@id_bahan, @id_pengeluaran, @harga, @berat_satuan, @kuantitas);";
 
                         foreach (var item in daftarItem)
                         {
@@ -141,7 +142,7 @@ namespace Windforms_Toko_Roti.Controllers
                                 cmdDetail.Parameters.AddWithValue("@id_bahan", item.IdStokBahanBaku);
                                 cmdDetail.Parameters.AddWithValue("@id_pengeluaran", idPengeluaranBaru);
                                 cmdDetail.Parameters.AddWithValue("@harga", item.HargaSatuan);
-                                cmdDetail.Parameters.AddWithValue("@berat", item.BeratSatuan);
+                                cmdDetail.Parameters.AddWithValue("@berat_satuan", item.BeratSatuan > 0 ? item.BeratSatuan : 1);
                                 cmdDetail.Parameters.AddWithValue("@kuantitas", item.Kuantitas);
                                 cmdDetail.ExecuteNonQuery();
                             }
@@ -158,56 +159,21 @@ namespace Windforms_Toko_Roti.Controllers
             }
         }
 
-        // 4. OWNER: ACC pengajuan Restoker -> status TRUE & otomatis menambah stok_bahan_baku
+        // 4. OWNER: ACC pengajuan Restoker -> set status TRUE (hasil perkalian dihitung/ditampilkan sebagai data turunan)
         public bool AccPengeluaran(int idPengeluaran)
         {
             using (var conn = NYAMBUNG.GetConnection())
             {
                 conn.Open();
-                using (var trans = conn.BeginTransaction())
+                string sqlStatus = @"
+                    UPDATE pengeluaran 
+                    SET status = TRUE, sampaai = TRUE 
+                    WHERE id_pengeluaran = @id AND status = FALSE;";
+
+                using (var cmdStatus = new NpgsqlCommand(sqlStatus, conn))
                 {
-                    try
-                    {
-                        string sqlStatus = @"
-                            UPDATE pengeluaran 
-                            SET status = TRUE, sampaai = TRUE 
-                            WHERE id_pengeluaran = @id AND status = FALSE;";
-
-                        using (var cmdStatus = new NpgsqlCommand(sqlStatus, conn, trans))
-                        {
-                            cmdStatus.Parameters.AddWithValue("@id", idPengeluaran);
-                            if (cmdStatus.ExecuteNonQuery() == 0)
-                            {
-                                trans.Rollback();
-                                return false;
-                            }
-                        }
-
-                        string sqlTambahStok = @"
-                            UPDATE stok_bahan_baku s
-                            SET stok = s.stok + dp.total_qty
-                            FROM (
-                                SELECT id_stok_bahan_baku, SUM(kuantitas) AS total_qty
-                                FROM detail_pengeluaran
-                                WHERE id_pengeluaran = @id
-                                GROUP BY id_stok_bahan_baku
-                            ) dp
-                            WHERE s.id_stok_bahan_baku = dp.id_stok_bahan_baku;";
-
-                        using (var cmdStok = new NpgsqlCommand(sqlTambahStok, conn, trans))
-                        {
-                            cmdStok.Parameters.AddWithValue("@id", idPengeluaran);
-                            cmdStok.ExecuteNonQuery();
-                        }
-
-                        trans.Commit();
-                        return true;
-                    }
-                    catch
-                    {
-                        trans.Rollback();
-                        throw;
-                    }
+                    cmdStatus.Parameters.AddWithValue("@id", idPengeluaran);
+                    return cmdStatus.ExecuteNonQuery() > 0;
                 }
             }
         }

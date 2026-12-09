@@ -53,7 +53,6 @@ namespace Windforms_Toko_Roti.Views
             if (bahan != null)
             {
                 numHarga.Value = bahan.HargaSatuan;
-                numBerat.Value = bahan.BeratSatuan > 0 ? bahan.BeratSatuan : 1;
             }
         }
 
@@ -63,13 +62,14 @@ namespace Windforms_Toko_Roti.Views
             if (bahan == null) return;
 
             int qty = Convert.ToInt32(numKuantitas.Value);
-            var existing = _keranjang.Find(x => x.IdStokBahanBaku == bahan.IdStokBahanBaku);
+            decimal kelipatan = numBerat.Value > 0 ? numBerat.Value : 1;
+
+            var existing = _keranjang.Find(x => x.IdStokBahanBaku == bahan.IdStokBahanBaku && x.BeratSatuan == kelipatan);
 
             if (existing != null)
             {
                 existing.Kuantitas += qty;
                 existing.HargaSatuan = numHarga.Value;
-                existing.BeratSatuan = numBerat.Value;
             }
             else
             {
@@ -79,11 +79,13 @@ namespace Windforms_Toko_Roti.Views
                     NamaBahan = bahan.NamaBahan,
                     NamaSatuan = bahan.NamaSatuan,
                     HargaSatuan = numHarga.Value,
-                    BeratSatuan = numBerat.Value,
+                    BeratSatuan = kelipatan,
                     Kuantitas = qty
                 });
             }
 
+            numKuantitas.Value = 1;
+            numBerat.Value = 1;
             RefreshKeranjang();
         }
 
@@ -104,7 +106,8 @@ namespace Windforms_Toko_Roti.Views
             DataTable dt = new DataTable();
             dt.Columns.Add("Nama Bahan");
             dt.Columns.Add("Kuantitas", typeof(int));
-            dt.Columns.Add("Kelipatan");
+            dt.Columns.Add("Kelipatan", typeof(decimal));
+            dt.Columns.Add("Satuan");
             dt.Columns.Add("Harga Satuan");
             dt.Columns.Add("Harga Total");
 
@@ -115,7 +118,8 @@ namespace Windforms_Toko_Roti.Views
                 dt.Rows.Add(
                     item.NamaBahan,
                     item.Kuantitas,
-                    $"{item.BeratSatuan.ToString("0.##", indo)} {item.NamaSatuan}",
+                    item.BeratSatuan,
+                    item.NamaSatuan,
                     string.Format(indo, "Rp {0:N0}", item.HargaSatuan),
                     string.Format(indo, "Rp {0:N0}", item.Subtotal)
                 );
@@ -124,6 +128,8 @@ namespace Windforms_Toko_Roti.Views
             dgvKeranjang.DataSource = dt;
             if (dgvKeranjang.Columns["Kuantitas"] != null)
                 dgvKeranjang.Columns["Kuantitas"].FillWeight = 55;
+            if (dgvKeranjang.Columns["Kelipatan"] != null)
+                dgvKeranjang.Columns["Kelipatan"].FillWeight = 55;
 
             lblTotalEstimasi.Text = string.Format(indo, "Total Estimasi Pengeluaran: Rp {0:N0}", total);
         }
@@ -164,7 +170,7 @@ namespace Windforms_Toko_Roti.Views
             dt.Columns.Add("Tanggal");
             dt.Columns.Add("Nama Bahan");
             dt.Columns.Add("Kuantitas", typeof(int));
-            dt.Columns.Add("Kelipatan");
+            dt.Columns.Add("Satuan");
             dt.Columns.Add("Harga Satuan");
             dt.Columns.Add("Harga Total");
             dt.Columns.Add("Status");
@@ -177,7 +183,7 @@ namespace Windforms_Toko_Roti.Views
                     r.Tanggal.ToString("dd/MM/yyyy HH:mm"),
                     r.NamaBahan,
                     r.Kuantitas,
-                    r.Kelipatan,
+                    r.NamaSatuan,
                     string.Format(indo, "Rp {0:N0}", r.HargaSatuan),
                     string.Format(indo, "Rp {0:N0}", r.HargaTotal),
                     r.KeteranganStatus
