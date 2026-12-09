@@ -99,6 +99,7 @@
     <Compile Include="Controllers\DashboardController.cs" />
     <Compile Include="Controllers\DisplayController.cs" />
     <Compile Include="Controllers\KaryawanController.cs" />
+    <Compile Include="Controllers\PenjualanController.cs" />
     <Compile Include="Controllers\PengeluaranController.cs" />
     <Compile Include="Controllers\StokController.cs" />
     <Compile Include="Helper\DatabaseConnection.cs" />
@@ -106,6 +107,7 @@
     <Compile Include="Models\Dashboard.cs" />
     <Compile Include="Models\DisplayRoti.cs" />
     <Compile Include="Models\Karyawan.cs" />
+    <Compile Include="Models\Penjualan.cs" />
     <Compile Include="Views\FormDisplayBaker.cs">
       <SubType>Form</SubType>
     </Compile>

@@ -16,7 +16,7 @@ namespace Windforms_Toko_Roti.Views
     public partial class FormPenjualanOwner : Form
     {
 
-        private readonly DashboardController _controller = new DashboardController();
+        private readonly PenjualanController _controller = new PenjualanController();
         private readonly CultureInfo _cultureId = new CultureInfo("id-ID");
 
         public FormPenjualanOwner()
