@@ -62,7 +62,7 @@ namespace Windforms_Toko_Roti.Views
             dt.Columns.Add("No", typeof(int));
             dt.Columns.Add("Nama Bahan Baku");
             dt.Columns.Add("Sisa Stok", typeof(int));
-            dt.Columns.Add("Kelipatan");
+            dt.Columns.Add("Satuan");
             dt.Columns.Add("Status");
 
             int no = 1;
@@ -72,7 +72,7 @@ namespace Windforms_Toko_Roti.Views
                     no++,
                     item.NamaBahan,
                     item.Kuantitas,
-                    item.Kelipatan,
+                    item.NamaSatuan,
                     item.StatusStok
                 );
             }

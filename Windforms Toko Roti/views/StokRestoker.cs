@@ -51,7 +51,7 @@ namespace Windforms_Toko_Roti.Views
             dt.Columns.Add("Nama Bahan Baku");
             dt.Columns.Add("Harga Terakhir");
             dt.Columns.Add("Kuantitas", typeof(int));
-            dt.Columns.Add("Kelipatan");
+            dt.Columns.Add("Satuan");
             dt.Columns.Add("Status");
 
             int no = 1;
@@ -62,7 +62,7 @@ namespace Windforms_Toko_Roti.Views
                     item.NamaBahan,
                     string.Format(new CultureInfo("id-ID"), "Rp {0:N0}", item.HargaSatuan),
                     item.Kuantitas,
-                    item.Kelipatan,
+                    item.NamaSatuan,
                     item.StatusStok
                 );
             }

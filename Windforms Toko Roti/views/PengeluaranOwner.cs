@@ -99,7 +99,7 @@ namespace Windforms_Toko_Roti.Views
             dt.Columns.Add("Tanggal");
             dt.Columns.Add("Nama Bahan");
             dt.Columns.Add("Kuantitas", typeof(int));
-            dt.Columns.Add("Kelipatan");
+            dt.Columns.Add("Satuan");
             dt.Columns.Add("Harga Satuan");
             dt.Columns.Add("Harga Total");
 
@@ -114,7 +114,7 @@ namespace Windforms_Toko_Roti.Views
                     item.Tanggal.ToString("dd/MM/yyyy HH:mm"),
                     item.NamaBahan,
                     item.Kuantitas,
-                    item.Kelipatan,
+                    item.NamaSatuan,
                     string.Format(indo, "Rp {0:N0}", item.HargaSatuan),
                     string.Format(indo, "Rp {0:N0}", item.HargaTotal)
                 );

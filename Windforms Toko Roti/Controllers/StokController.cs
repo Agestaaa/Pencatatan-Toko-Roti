@@ -8,7 +8,37 @@ namespace Windforms_Toko_Roti.Controllers
 {
     public class StokController
     {
+        private const string SqlTotalStokPerBahan = @"
+            SELECT 
+                s.id_stok_bahan_baku,
+                s.nama_bahan,
+                COALESCE(masuk.total_qty, 0) AS total_stok,
+                COALESCE(s.id_satuan, 1) AS id_satuan,
+                COALESCE(sa.nama_satuan, '-') AS nama_satuan,
+                COALESCE(terakhir.harga_satuan, 0) AS harga_satuan
+            FROM stok_bahan_baku s
+            LEFT JOIN satuan sa ON s.id_satuan = sa.id_satuan
+            LEFT JOIN (
+                SELECT 
+                    dp.id_stok_bahan_baku,
+                    SUM(dp.kuantitas * COALESCE(dp.berat_satuan, 1)) AS total_qty
+                FROM detail_pengeluaran dp
+                INNER JOIN pengeluaran p ON dp.id_pengeluaran = p.id_pengeluaran
+                WHERE p.status = TRUE
+                GROUP BY dp.id_stok_bahan_baku
+            ) masuk ON s.id_stok_bahan_baku = masuk.id_stok_bahan_baku
+            LEFT JOIN (
+                SELECT DISTINCT ON (dp.id_stok_bahan_baku)
+                    dp.id_stok_bahan_baku,
+                    dp.harga_satuan
+                FROM detail_pengeluaran dp
+                INNER JOIN pengeluaran p ON dp.id_pengeluaran = p.id_pengeluaran
+                WHERE p.status = TRUE
+                ORDER BY dp.id_stok_bahan_baku, dp.id_detail_pengeluaran DESC
+            ) terakhir ON s.id_stok_bahan_baku = terakhir.id_stok_bahan_baku";
+
         // 1. Ambil daftar seluruh stok bahan baku (Owner, Baker, Restoker)
+        // Kuantitas = hasil perkalian (kuantitas pengeluaran x kelipatan/berat_satuan) yang sudah di-ACC
         public List<StokBahanBaku> GetAllStok()
         {
             var list = new List<StokBahanBaku>();
@@ -16,28 +46,7 @@ namespace Windforms_Toko_Roti.Controllers
             using (var conn = NYAMBUNG.GetConnection())
             {
                 conn.Open();
-                string query = @"
-                    SELECT 
-                        s.id_stok_bahan_baku,
-                        s.nama_bahan,
-                        s.stok AS kuantitas,
-                        COALESCE(s.id_satuan, 1) AS id_satuan,
-                        COALESCE(sa.nama_satuan, 'Kg') AS nama_satuan,
-                        COALESCE(dp.harga_satuan, 0) AS harga_satuan,
-                        COALESCE(dp.berat_satuan, 1) AS berat_satuan
-                    FROM stok_bahan_baku s
-                    LEFT JOIN satuan sa ON s.id_satuan = sa.id_satuan
-                    LEFT JOIN (
-                        SELECT DISTINCT ON (dp.id_stok_bahan_baku)
-                            dp.id_stok_bahan_baku,
-                            dp.harga_satuan,
-                            dp.berat_satuan
-                        FROM detail_pengeluaran dp
-                        INNER JOIN pengeluaran p ON dp.id_pengeluaran = p.id_pengeluaran
-                        WHERE p.status = TRUE
-                        ORDER BY dp.id_stok_bahan_baku, dp.id_detail_pengeluaran DESC
-                    ) dp ON s.id_stok_bahan_baku = dp.id_stok_bahan_baku
-                    ORDER BY s.id_stok_bahan_baku ASC;";
+                string query = $"{SqlTotalStokPerBahan} ORDER BY s.id_stok_bahan_baku ASC;";
 
                 using (var cmd = new NpgsqlCommand(query, conn))
                 using (var reader = cmd.ExecuteReader())
@@ -48,11 +57,10 @@ namespace Windforms_Toko_Roti.Controllers
                         {
                             IdStokBahanBaku = Convert.ToInt32(reader["id_stok_bahan_baku"]),
                             NamaBahan = reader["nama_bahan"].ToString(),
-                            Kuantitas = Convert.ToInt32(reader["kuantitas"]),
+                            Kuantitas = Convert.ToInt32(Math.Round(Convert.ToDecimal(reader["total_stok"]))),
                             IdSatuan = Convert.ToInt32(reader["id_satuan"]),
                             NamaSatuan = reader["nama_satuan"].ToString(),
-                            HargaSatuan = Convert.ToDecimal(reader["harga_satuan"]),
-                            BeratSatuan = Convert.ToDecimal(reader["berat_satuan"])
+                            HargaSatuan = Convert.ToDecimal(reader["harga_satuan"])
                         });
                     }
                 }
@@ -155,16 +163,15 @@ namespace Windforms_Toko_Roti.Controllers
             using (var conn = NYAMBUNG.GetConnection())
             {
                 conn.Open();
-                string query = @"
+                string query = $@"
                     SELECT 
                         r.id_stok_bahan_baku,
-                        s.nama_bahan,
+                        st.nama_bahan,
                         r.jumlah_bahan,
-                        s.stok AS stok_tersedia,
-                        COALESCE(sa.nama_satuan, 'Kg') AS nama_satuan
+                        st.total_stok AS stok_tersedia,
+                        st.nama_satuan
                     FROM resep r
-                    INNER JOIN stok_bahan_baku s ON r.id_stok_bahan_baku = s.id_stok_bahan_baku
-                    LEFT JOIN satuan sa ON s.id_satuan = sa.id_satuan
+                    INNER JOIN ({SqlTotalStokPerBahan}) st ON r.id_stok_bahan_baku = st.id_stok_bahan_baku
                     WHERE r.id_display = @id_display
                     ORDER BY r.id_stok_bahan_baku ASC;";
 
@@ -180,7 +187,7 @@ namespace Windforms_Toko_Roti.Controllers
                                 IdStokBahanBaku = Convert.ToInt32(reader["id_stok_bahan_baku"]),
                                 NamaBahan = reader["nama_bahan"].ToString(),
                                 JumlahBahanPerResep = Convert.ToInt32(reader["jumlah_bahan"]),
-                                StokTersedia = Convert.ToInt32(reader["stok_tersedia"]),
+                                StokTersedia = Convert.ToInt32(Math.Round(Convert.ToDecimal(reader["stok_tersedia"]))),
                                 NamaSatuan = reader["nama_satuan"].ToString()
                             });
                         }
@@ -212,21 +219,22 @@ namespace Windforms_Toko_Roti.Controllers
                         {
                             int totalDipakai = bahan.JumlahBahanPerResep * jumlahMasak;
 
+                            if (bahan.StokTersedia < totalDipakai)
+                            {
+                                throw new InvalidOperationException(
+                                    $"Stok '{bahan.NamaBahan}' tidak mencukupi (butuh {totalDipakai} {bahan.NamaSatuan}, tersedia {bahan.StokTersedia} {bahan.NamaSatuan}).");
+                            }
+
                             string sqlKurang = @"
                                 UPDATE stok_bahan_baku
-                                SET stok = stok - @pakai
-                                WHERE id_stok_bahan_baku = @id_bahan AND stok >= @pakai;";
+                                SET stok = GREATEST(0, stok - @pakai)
+                                WHERE id_stok_bahan_baku = @id_bahan;";
 
                             using (var cmdKurang = new NpgsqlCommand(sqlKurang, conn, trans))
                             {
                                 cmdKurang.Parameters.AddWithValue("@pakai", totalDipakai);
                                 cmdKurang.Parameters.AddWithValue("@id_bahan", bahan.IdStokBahanBaku);
-
-                                if (cmdKurang.ExecuteNonQuery() == 0)
-                                {
-                                    throw new InvalidOperationException(
-                                        $"Stok '{bahan.NamaBahan}' tidak mencukupi (butuh {totalDipakai} {bahan.NamaSatuan}, tersedia {bahan.StokTersedia} {bahan.NamaSatuan}).");
-                                }
+                                cmdKurang.ExecuteNonQuery();
                             }
                         }
 
